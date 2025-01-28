@@ -1,11 +1,12 @@
 ---
 title: AI War Cloud
 subtitle: Battlefield to Desktop
-date: last-modified
+date: October 15 2024
+keywords: artificial intelligence, automated warfare, automated decision making, generative AI, intersectional AI, critical AI, artistic research
 ---
-When the bots, recommender systems, and automated agents many people use daily are the same technologies used to wage war, how should we understand and hold these systems to account? Ultimately, what responsibilities do tech makers and users have in choosing AI tools, when their development also leads to deadly outcomes at massive scales? With the spotlight now on systems like Ukraine's Palantir MetaConstellation and Israel's Lavender, the stakes for machine learning tasks are increasingly urgent and personal. This paper examines the specific machine learning tasks used in military "AI Decision Support Systems" (AI-DSS). These combine massive amounts of data and processing to help make choices about who lives or dies, speeding up the process exponentially. The paper presents an AI War Database that details how the training datasets, models, and inferences military tools rely on are the very same types used by consumers. It shows how these are also deployed by, or even upon, citizens of the countries that first developed them, after they are tested on vulnerable foreign populations in conflict zones.
+When the bots, recommender systems, and automated agents many people use daily are the same technologies used to wage war, how should we understand and hold these systems to account? Ultimately, what responsibilities do tech makers and users have in choosing AI tools, when their development also leads to deadly outcomes at massive scales? With the spotlight now on systems like Ukraine's Palantir MetaConstellation and Israel's Lavender, the stakes for machine learning tasks are increasingly urgent and personal. This project examines the specific machine learning tasks used in military "AI Decision Support Systems" (AI-DSS). These combine massive amounts of data and processing to help make choices about who lives or dies, speeding up the process exponentially. The research presents a database that details how the training datasets, models, and inferences military tools rely on are the very same types used by consumers. It shows how these are also deployed by, or even upon, citizens of the countries that first developed them, after they are tested on vulnerable foreign populations in conflict zones. 
 
-*AI War Cloud is an interactive database and tangible interactive installation meant to connect and explain the urgent concerns across these key zones.* 
+*AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang created by machine learning.* 
 
 ![ML Decision Tasks](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
 
