@@ -3,6 +3,8 @@ project:
   type: default
   output-dir: public
 
+site-url: https://sarahciston.gitlab.com/aiwarcloud
+
 author: 
   - name: Sarah Ciston
     degrees: PhD
