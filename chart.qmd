@@ -1,0 +1,257 @@
+---
+title: AI War Cloud Visual
+subtitle: Battlefield to Desktop
+date: February 15 2025
+keywords: artificial intelligence, automated warfare, automated decision making, generative AI, intersectional AI, critical AI, artistic research
+include-in-header:
+      - text: |
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+---
+
+```{python}
+# import seaborn as sns
+# import ipywidgets as w
+# from IPython.display import display
+
+# w.IntSlider()
+
+# one = w.IntSlider(min=0, max=10)
+# two = w.IntSlider(min=0, max=100)
+# three = w.IntSlider(min=0, max=1000)
+
+# ui = w.HBox([one,two,three])
+
+# def func(x,y,z):
+#     print(f"The first value is: {x + 2}")
+#     print(f"The first value is: {y * 2}")
+#     print(f"The first value is: {x ** 2}")
+
+# out = w.interactive_output(func, {'x': one, 'y': two, 'z': three})
+
+# display(ui, out)
+
+# dd = widgets.Dropdown(
+#     options=categorical_columns,
+#     value=categorical_columns[0],
+#     description='select'
+# )
+
+
+
+```
+
+<!-- ```{rust}
+fn main(){
+    println!("ruuuuuust");
+}
+``` -->
+
+<!-- ```{python}
+#| works
+
+import plotly.express as px
+import plotly.io as pio
+# import plotly.graph_objects as go
+pio.renderers.default = "iframe_connected" # "svg" #static
+fig = px.bar(x=["a", "b", "c"], y=[1, 3, 2])
+# fig_widget = go.FigureWidget(fig)
+# fig_widget
+fig.show()
+# fig.show(renderer="svg")
+# fig.show(renderer="browser")
+``` -->
+
+
+
+<!-- ```{ojs}
+//| output: asis
+//| echo: false
+
+ldo = require("https://www.jsdelivr.com/package/npm/@ldo/ldo")
+d3 = require("d3")
+
+// const data = await d3.json()
+// const width = 600;
+// const height = 400;
+// const svg = d3.select('body').append('svg').attr('width', width).attr('height', height)
+
+md`
+
+### Some items
+1. One 
+{.icon .locationTracking}
+
+1. Two 
+{.icon .dataCenter}
+`
+``` -->
+
+<!-- ```{python}
+# from owlready2 import *
+# o = get_ontology('./data/aiwar.ttl').load()
+# for c in o.classes(): print(c.name)
+
+# import pprint
+# from rdflib import Graph, Namespace, Literal
+# from rdflib.namespace import FOAF, OWL, RDF, RDFS, XSD
+
+# g = Graph()
+# o = g.parse('./data/aiwar.ttl')
+
+## rdflib stuff
+# n = Namespace("https://example.org/aiwar#")
+# dataset = n.Dataset
+# g.add((dataset, OWL.Class, OWL.Thing))
+# g.add((dataset, OWL.NamedIndividual, Literal("AWS-T")))
+# for s, p, o in g:
+#     print (s,p,o)
+# print(len(g))
+# for i in g:
+#     pprint.pprint(i)
+
+# g.serialize(destination="./data/graph.ttl")
+
+## owlready2 stuff
+
+# with o:
+#     class System(Weapon):
+#         pass
+# for c in o.classes(): print(c.name)
+
+# o.save(file='graph.owl', format='rdfxml')
+
+# ojs_define(data = o)
+``` -->
+
+<!-- ```{playground-rust}
+fn main(){
+    println!("hell world")
+}
+
+``` -->
+
+
+
+
+![](./assets/noun-iris-recognition-6831344.png){.icon .irisRecognition} [^irisRecognition]
+
+![](./assets/noun-data-center-2301592.png){.icon .dataCenter} [^dataCenter] 
+
+![](./assets/noun-location-analytics-1631006.png){.icon .locationTracking} [^locationTracking]
+
+![](./assets/noun-named-entity-recognition-7107707.png){.icon .namedEntityRecognition} [^namedEntityRecognition]
+
+![](./assets/noun-ai-training-data-2985134.png){.icon .trainingData} [^trainingData]
+
+![](./assets/noun-mobile-biometric-5477684.png){.icon .biometricData} [^biometricData]
+
+![](./assets/noun-networking-2909312.png){ .icon .socialNetwork }[^socialNetwork]
+
+![](./assets/noun-riot-control-national-guards-1584300.png){.icon .police} [^police]
+
+![](./assets/noun-unsupervised-ai-learning-2985149.png){.icon .machineLearning} [^machineLearning]
+
+![](./assets/noun-dataset-2985133.png){.icon .dataset} [^dataset]
+<!-- ![](){.icon}[^] -->
+
+<!-- for each category replace category with file path and link to info for topic -->
+
+[^irisRecognition]: irisRecognition 👁️
+[^dataCenter]: dataCenter 🗄️ 
+[^locationTracking]: locationTracking 📍 
+[^namedEntityRecognition]: namedEntityRecognition 📛 
+[^trainingData]: trainingData 🗃️
+[^biometricData]: biometricData 🫆
+[^socialNetwork]: socialNetwork 📇
+[^police]: police 🚔👮🏻‍♂️
+[^machineLearning]: machineLearning 🎰
+[^dataset]: dataset 🗂️
+
+🪪 ID
+💳 creditCard 
+📡 remoteSensing
+
+
+<script>
+// import tippy, {createSingleton} from 'tippy.js';
+
+function getIcons(iconset){
+   let results = Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv", {
+        download: true,
+        header: true,
+        dynamicTyping: true,
+        complete: function(results){
+            iconset(results.data) //callback
+            console.log(results.data)
+        }
+    })
+}
+
+function useIcons(iconList){
+    iconList.forEach(insertIcons)
+    iconList.forEach(makePopUp)
+}
+
+// TO-DO make programmatic
+
+// for image insert into markdown programmatically 
+
+// 
+// `![](./assets/` + (icon.file)+ `){.icon .` + (icon.className) + `} [^` + (icon.className) + `]`
+
+function insertIcons(icon){
+    let main = document.getElementById('quarto-document-content')
+    let img = document.createElement("IMG")
+    img.classList.add("icon")
+    img.classList.add(icon.className) // this gets error "DOMTokenList.add: The token cannot contain white space."
+    // img.id = name
+    img.src = `./assets/` + icon.file
+    main.appendChild(img)
+}
+
+// for popups
+
+function makePopUp(icon){
+    let iconId = '.' + icon.className
+
+    tippy(iconId, {
+        content: icon.infoText,
+    })
+        // {content: infoText}
+        // placement: 'top',
+        // arrow: 'small',
+        // theme: 'light',
+        // allowHTML: true,
+}
+
+
+
+//sample
+tippy('.police', {
+    content: '🚔👮🏻‍♂️ This is about the police image.'
+});
+
+// uncomment to run popover scripts
+// let go = getIcons(useIcons)
+
+
+// name = String(name).replace(/\s/,'')
+// hasSpace = /\s/.test(name)
+// console.log("has space? ", hasSpace, typeof name)
+
+// for (let i in iconList){
+//     let name = String(iconList[i].className)
+//     let infoText = String(iconList[i].infoText)
+//     makePopUp(name, iconList[i].infoText)
+// }
+
+// const tippyInstances = tippy()
+// const singleton = createSingleton(tippyInstances, {
+//     placement: 'top',
+//     arrow: 'small',
+//     theme: 'light',
+//     allowHTML: true,
+//     // appendTo: document.body
+// })
+
+</script>

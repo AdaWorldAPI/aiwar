@@ -1,0 +1,169 @@
+---
+title: AI War Cloud Visual
+subtitle: Battlefield to Desktop
+date: February 15 2025
+---
+
+### Everything is delicately interconnected.
+
+Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
+
+a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors.
+
+
+
+```{python}
+
+import pandas as pd
+from pandas import Series, DataFrame
+import networkx as nx
+import gravis as gv
+from pprint import pprint
+
+# create graph with edges from csv import
+Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
+Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
+Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
+Edges_PartOf = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isPartOf")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_PartOf]
+Edges = pd.concat(all_edges)
+
+g = nx.from_pandas_edgelist(Edges, 
+                            source='source', 
+                            target='target', 
+                            edge_attr=['label','weight'], 
+                            create_using=nx.DiGraph(), 
+                            edge_key=False)
+
+print(g.edges())
+
+# assign data to nodes (stakeholders)
+Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
+Stakeholders = Stakeholders.T # transforms from long to wide table
+Stakeholders.index_col = 'id'
+
+StakeDict = Stakeholders.to_dict()
+# pprint((StakeDict))
+
+for d in StakeDict:
+    g.nodes[StakeDict[d]['id']].update(StakeDict[d]) 
+
+# assign data to nodes (systems)
+Systems = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Systems")
+Systems = Systems.T # transforms from long to wide table
+Systems.index_col = 'id'
+
+SysDict = Systems.to_dict()
+# pprint((SysDict))
+
+for d in SysDict:
+    g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
+
+# test nodes
+print(g.nodes.data())
+print(g.nodes['Lavender']['hasPurpose'])
+
+# visual settings
+gg = g.graph
+gg['edge_opacity'] = 0.2
+gg['node_border_size'] = '0.25'
+gg['edge_label_size'] = 7
+gg['node_label_size'] = 9
+
+centrality = nx.algorithms.degree_centrality(g)
+nx.set_node_attributes(g, centrality, 'size')
+
+communities = nx.algorithms.community.louvain_communities(g)
+
+colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
+for community, color in zip(communities, colors):
+  for node in community:
+    g.nodes[node]['color'] = color
+
+
+# colors = ['blue', 'pink', 'cyan', 'magenta', 'violet']
+# for nid in g.nodes:
+#   node = g.nodes[nid]
+#   nType = node['size']
+#   # print(nType)
+#   node['color'] = 'purple' #if (nType == 'ExpertSystem') else 'cyan'
+  # node['size'] = 10 + node_centralities[node_id] * 100
+  # for community_counter, community_members in enumerate(communities):
+  #   if node_id in community_members:
+  #       break
+  # node['color'] = colors[community_counter % len(colors)]
+
+# for n in g.nodes:
+#   if g.nodes[n]['type'] == 'Nation, AIDeployer':
+#     gg['node_label_color'] = 'green'
+
+# gg['edge_color'] = 'blue'
+# gg['US']['node_label_color'] = 'blue'
+
+gv.d3(g, 
+        graph_height=600,
+        zoom_factor=0.75,
+        # show_details=True,
+        show_node_label=True, 
+        node_label_data_source='name',
+        node_size_data_source='year',
+        use_node_size_normalization=True,
+        node_size_normalization_max=20,
+        show_edge_label=True,
+        edge_size_data_source='size',
+        edge_size_normalization_max=3,
+        edge_size_normalization_min=0.5,
+        edge_label_data_source='label',
+        edge_curvature=0,
+        show_details_toggle_button=True,
+        node_hover_neighborhood=True,
+        node_hover_tooltip=True,
+        edge_hover_tooltip=True,
+        use_collision_force=True,
+        many_body_force_strength=- 400.0,
+        many_body_force_theta=0.9,
+        node_drag_fix=True,
+        show_node_image=True,
+        node_image_size_factor=1,
+        show_node_label_border=False,
+        show_edge_label_border=False,
+        node_label_rotation=25.0,
+        # node_label_font='Arial',
+)
+```
+
+<!--
+```{python}
+#| label: fig-graphic
+
+import numpy as np
+import pandas as pd
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from IPython.display import display
+import ipywidgets as widgets
+
+# pd.read_json('aiwar.json')
+tips = sns.load_dataset("tips")
+# sns.load_dataset(data)
+sns.set_style("whitegrid")
+# sns.set_theme()
+
+g = sns.lmplot(x="tip", y="total_bill", data=tips, aspect=2)
+# r = sns.relplot(x="total_bill", y="tip", col="time", hue="smoker", style="smoker", size="size")
+
+g = g.set_axis_labels("Tip", "Total Bill").set(xlim=(0,10),ylim=(0,100))
+
+plt.title("Chart")
+
+plt.show(g)
+
+
+```
+-->
+
+
+
+
