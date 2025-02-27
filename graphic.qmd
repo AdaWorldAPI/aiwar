@@ -6,13 +6,16 @@ date: February 15 2025
 
 ### Everything is delicately interconnected.
 
-Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
+<!-- Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
 
-a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors.
+a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors. -->
 
 
 
 ```{python}
+# | label: fig-graph
+# | fig-cap: "A graphic"
+# | class: g-box
 
 import pandas as pd
 from pandas import Series, DataFrame
@@ -24,18 +27,18 @@ from pprint import pprint
 Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
 Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
 Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
-Edges_PartOf = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isPartOf")
-all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_PartOf]
+Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
 Edges = pd.concat(all_edges)
 
 g = nx.from_pandas_edgelist(Edges, 
                             source='source', 
                             target='target', 
                             edge_attr=['label','weight'], 
-                            create_using=nx.DiGraph(), 
+                            create_using=nx.Graph(), #DiGraph
                             edge_key=False)
 
-print(g.edges())
+# print(g.edges())
 
 # assign data to nodes (stakeholders)
 Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
@@ -54,83 +57,82 @@ Systems = Systems.T # transforms from long to wide table
 Systems.index_col = 'id'
 
 SysDict = Systems.to_dict()
-# pprint((SysDict))
 
 for d in SysDict:
     g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
 
+Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")
+Civic = Civic.T # transforms from long to wide table
+Civic.index_col = 'id'
+
+CivDict = Civic.to_dict()
+
+for d in CivDict:
+    g.nodes[CivDict[d]['id']].update(CivDict[d])
+
 # test nodes
-print(g.nodes.data())
-print(g.nodes['Lavender']['hasPurpose'])
+# print(g.nodes.data())
+# print(g.nodes['Lavender']['nounKey'])
 
 # visual settings
 gg = g.graph
-gg['edge_opacity'] = 0.2
-gg['node_border_size'] = '0.25'
-gg['edge_label_size'] = 7
-gg['node_label_size'] = 9
+gg['edge_opacity'] = 0.25
+gg['node_opacity'] = 0 #.75
+# gg['node_shape'] = 'rectangle'
+# gg['node_border_size'] = 0
+gg['edge_label_size'] = 5
+gg['node_label_size'] = 8
+# gg['node_color'] = 'gray'
+# gg['border_size'] = 0
 
-centrality = nx.algorithms.degree_centrality(g)
-nx.set_node_attributes(g, centrality, 'size')
+# centrality = nx.algorithms.degree_centrality(g)
+# nx.set_node_attributes(g, centrality, 'size')
 
-communities = nx.algorithms.community.louvain_communities(g)
-
+# communities = nx.algorithms.community.louvain_communities(g)
+communities = nx.algorithms.community.greedy_modularity_communities(g)
 colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
 for community, color in zip(communities, colors):
   for node in community:
-    g.nodes[node]['color'] = color
-
-
-# colors = ['blue', 'pink', 'cyan', 'magenta', 'violet']
-# for nid in g.nodes:
-#   node = g.nodes[nid]
-#   nType = node['size']
-#   # print(nType)
-#   node['color'] = 'purple' #if (nType == 'ExpertSystem') else 'cyan'
-  # node['size'] = 10 + node_centralities[node_id] * 100
-  # for community_counter, community_members in enumerate(communities):
-  #   if node_id in community_members:
-  #       break
-  # node['color'] = colors[community_counter % len(colors)]
-
-# for n in g.nodes:
-#   if g.nodes[n]['type'] == 'Nation, AIDeployer':
-#     gg['node_label_color'] = 'green'
-
-# gg['edge_color'] = 'blue'
-# gg['US']['node_label_color'] = 'blue'
+    g.nodes[node]['color'] = color #add edges to this too
 
 gv.d3(g, 
         graph_height=600,
-        zoom_factor=0.75,
-        # show_details=True,
+        zoom_factor=0.8,
+        show_details=False,
+        show_details_toggle_button=True,
         show_node_label=True, 
         node_label_data_source='name',
-        node_size_data_source='year',
-        use_node_size_normalization=True,
-        node_size_normalization_max=20,
-        show_edge_label=True,
-        edge_size_data_source='size',
-        edge_size_normalization_max=3,
-        edge_size_normalization_min=0.5,
+        # node_size_data_source='year',
+        node_size_factor = 2,
+        # use_node_size_normalization=True,
+        # node_size_normalization_max=20,
+        show_edge_label=False,
+        # edge_size_data_source='size',
+        # edge_size_normalization_max=3,
+        # edge_size_normalization_min=0.5,
         edge_label_data_source='label',
         edge_curvature=0,
-        show_details_toggle_button=True,
-        node_hover_neighborhood=True,
+        # node_hover_neighborhood=True,
         node_hover_tooltip=True,
         edge_hover_tooltip=True,
         use_collision_force=True,
         many_body_force_strength=- 400.0,
         many_body_force_theta=0.9,
-        node_drag_fix=True,
+        node_drag_fix=False,
         show_node_image=True,
-        node_image_size_factor=1,
+        node_image_size_factor=2,
         show_node_label_border=False,
         show_edge_label_border=False,
-        node_label_rotation=25.0,
+        # node_label_rotation=0
         # node_label_font='Arial',
+        use_x_positioning_force = True,
+        x_positioning_force_strength = 0.11,
+        use_y_positioning_force = True,
+        y_positioning_force_strength = 0.11,
+        # use_centering_force = False,
 )
 ```
+<!-- {.} -->
 
 <!--
 ```{python}
