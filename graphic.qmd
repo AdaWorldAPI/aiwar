@@ -4,7 +4,7 @@ subtitle: Battlefield to Desktop
 date: February 15 2025
 ---
 
-### Everything is delicately interconnected.
+### All things are delicately interconnected.
 
 <!-- Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
 
@@ -84,6 +84,7 @@ gg['edge_label_size'] = 5
 gg['node_label_size'] = 8
 # gg['node_color'] = 'gray'
 # gg['border_size'] = 0
+gg['node_click'] = 'Details: $hover'
 
 # centrality = nx.algorithms.degree_centrality(g)
 # nx.set_node_attributes(g, centrality, 'size')
@@ -106,19 +107,19 @@ gv.d3(g,
         node_size_factor = 2,
         # use_node_size_normalization=True,
         # node_size_normalization_max=20,
-        show_edge_label=False,
+        show_edge_label=True,
         # edge_size_data_source='size',
         # edge_size_normalization_max=3,
         # edge_size_normalization_min=0.5,
         edge_label_data_source='label',
         edge_curvature=0,
-        # node_hover_neighborhood=True,
+        node_hover_neighborhood=True,
         node_hover_tooltip=True,
         edge_hover_tooltip=True,
         use_collision_force=True,
         many_body_force_strength=- 400.0,
         many_body_force_theta=0.9,
-        node_drag_fix=False,
+        node_drag_fix=True,
         show_node_image=True,
         node_image_size_factor=2,
         show_node_label_border=False,
