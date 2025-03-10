@@ -129,7 +129,9 @@ fn main(){
 }
 
 ``` -->
-
+<!-- ![](./assets/noun-infrastructure-6195519.png) -->
+<!-- ![](./assets/noun-punch-card-5134996.png) -->
+<!-- ![](./assets/noun-virtual-headset-7137401.png) -->
 <!-- ![](./assets/noun-chatbot7107716.png)
 ![](./assets/noun-facial-recognition-4116350.png)
 ![](./assets/noun-globe-1978565.png)
