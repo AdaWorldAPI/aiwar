@@ -1,4 +1,7 @@
 
 /.quarto/
-/data
 /src
+*.vdoc.py
+chart.qmd
+table.qmd
+graphic.qmd
