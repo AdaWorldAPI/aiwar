@@ -173,7 +173,6 @@ display(Markdown(md_table))
 :::
 
 
-Project source code: [GitLab](https://gitlab.com/sarahciston/aiwar).
+Project code: [GitLab](https://gitlab.com/sarahciston/aiwar).
 
-Project references: [Full Bibliography](bibliography.html). 
-(Below are the selection of references cited in the table only; see the full bibliography for all sources.)
+Project references: [Full Bibliography](bibliography.html). (Below are only those references cited in the table; see the full bibliography for all sources for the project.)
