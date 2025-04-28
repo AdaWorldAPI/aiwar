@@ -4,22 +4,16 @@ Est 2024, work in progress
 
 #### How to contribute
 
-Feedback, ideas, and potential collaborations appreciated.
+Feedback, ideas, and potential collaborations appreciated. Please message or send a pull request. 
 
-#### To-Do
+#### To-Add
 
-* add [Tactical Intelligence Targeting System (TITAN)]
-
-
-```{mermaid}
-flowchart LR
-  A[Israel] --> B(Unit 8200)
-  B --> C{Develops}
-  C --> D[Lavender]
-  C --> E[Wolf Pack]
-  A --> F{Deploys}
-  F --> D[Lavender]
-  F --> E[Wolf Pack]
-```
-<!-- {dot} 
-{graph}-->
+* [Tactical Intelligence Targeting System (TITAN)]
+* [SixthSense]
+* [Prism Supervisor]
+* [Lattice]
+* [Ask Sage]
+* [Scylla]
+* [ChatBIT]
+* [SKYLORD]
+* [Automated Border Control System]

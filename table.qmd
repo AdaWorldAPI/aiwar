@@ -1,0 +1,54 @@
+---
+title: AI War Cloud
+subtitle: Battlefield to Desktop
+date: Mar 20 2025
+---
+
+```{python}
+#| echo: false
+#| label: tbl-aiwartable
+#| tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
+#| tbl-colwidths: [30,10,30,30,30,30,5,50]
+
+
+from IPython.display import display, HTML, Markdown
+from tabulate import tabulate
+import pandas as pd
+from itables import show, options as opt
+
+df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
+
+df = df.drop(['Reference', 'Link'], axis=1)  
+
+data = df.head(43)
+# systems = df.count
+
+# options.buttons = [ 'copy', 'excel', 'pdf']
+# opt.paging = False
+# opt.scrollY="500px"
+# opt.scrollCollapse=True
+# options.autoWidth = True
+opt.classes = "cell"
+opt.layout = {  'topStart': 'search', 
+                    'topEnd': 'pageLength',
+                    'bottomStart': 'info',
+                    'bottomEnd': 'paging' }
+opt.lengthMenu = [20,50,100]
+# opt.column_filters = 'header'
+
+show(data)
+
+```
+
+
+<!-- ```{python}
+#| content: valuebox
+#| title: "Systems"
+#| icon: pencil
+#| color: primary
+
+dict(
+    value = systems
+)
+
+``` -->

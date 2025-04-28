@@ -56,7 +56,7 @@ Systems.index_col = 'id'
 SysDict = Systems.to_dict()
 
 for d in SysDict:
-    g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
+    g.nodes[SysDict[d]['id']].update(SysDict[d]) 
 
 # assign data to nodes (civic)
 Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")

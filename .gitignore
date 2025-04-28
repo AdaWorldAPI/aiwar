@@ -2,6 +2,3 @@
 /.quarto/
 /src
 *.vdoc.py
-chart.qmd
-table.qmd
-graphic.qmd
