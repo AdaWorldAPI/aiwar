@@ -8,7 +8,6 @@ When the bots, recommender systems, and automated agents many people use daily a
 
 *AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang created by machine learning.* 
 
-
 ```{python}
 # | label: fig-graph
 # | fig-cap: "AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries."
@@ -173,4 +172,8 @@ display(Markdown(md_table))
 
 :::
 
-Source code: [GitLab](https://gitlab.com/sarahciston/aiwar)
+
+Project source code: [GitLab](https://gitlab.com/sarahciston/aiwar).
+
+Project references: [Full Bibliography](https://aiwar.cloud/bibliography.html). 
+(Below are the selection of references cited in the table only; see the full bibliography for all sources.)
