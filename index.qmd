@@ -4,9 +4,7 @@ subtitle: Battlefield to Desktop
 date: Mar 1 2025
 keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
-When the bots, recommender systems, and automated agents many people use daily are the same technologies used to wage war, how should we understand and hold these systems to account? Ultimately, what responsibilities do tech makers and users have in choosing AI tools, when their development also leads to deadly outcomes at massive scales? With the spotlight now on systems like Ukraine's Palantir MetaConstellation and Israel's Lavender, the stakes for machine learning tasks are increasingly urgent and personal. This project examines the specific machine learning tasks used in military "AI Decision Support Systems" (AI-DSS). These combine massive amounts of data and processing to help make choices about who lives or dies, speeding up the process exponentially. The research presents a database that details how the training datasets, models, and inferences military tools rely on are the very same types used by consumers. It shows how these are also deployed by, or even upon, citizens of the countries that first developed them, after they are tested on vulnerable foreign populations in conflict zones. 
-
-*AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang created by machine learning.* 
+**AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
 
 ```{python}
 # | label: fig-graph
@@ -142,7 +140,7 @@ gv.d3(g,
 ```
 
 
-![ML Decision Tasks](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
+When the bots, recommender systems, and automated agents many people use daily are the same technologies used to wage war, how should we understand and hold these systems to account? Ultimately, what responsibilities do tech makers and users have in choosing AI tools, when their development also leads to deadly outcomes at massive scales? With the spotlight now on systems like Ukraine's Palantir MetaConstellation and Israel's Lavender, the stakes for machine learning tasks are increasingly urgent and personal. This project examines the specific machine learning tasks used in military "AI Decision Support Systems" (AI-DSS). These combine massive amounts of data and processing to help make choices about who lives or dies, speeding up the process exponentially. The research presents a database that details how the training datasets, models, and inferences military tools rely on are the very same types used by consumers. It shows how these are also deployed by, or even upon, citizens of the countries that first developed them, after they are tested on vulnerable foreign populations in conflict zones. 
 
 
 ::: {.cell}
@@ -151,6 +149,7 @@ gv.d3(g,
 #| echo: false
 #| label: tbl-aiwar
 #| tbl-cap-location: top
+#| tbl-cap-align: left
 #| tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
 #| tbl-colwidths: [30,10,30,125,125,125,125,75]
 
@@ -160,7 +159,7 @@ import pandas as pd
 
 df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
 
-df = df.drop(['Source', 'URL'], axis=1)    
+df = df.drop(['Source', 'URL', 'Reference'], axis=1)    
 
 md_table = df.head(43).to_markdown(
         index=False, 
@@ -172,7 +171,8 @@ display(Markdown(md_table))
 
 :::
 
+![ML Decision Tasks](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
 
-Project code: [GitLab](https://gitlab.com/sarahciston/aiwar).
+Project Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
-Project references: [Full Bibliography](bibliography.html). (Below are only those references cited in the table; see the full bibliography for all sources for the project.)
+Project Bibliography: [References](bibliography.html)
