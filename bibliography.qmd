@@ -4,6 +4,12 @@ subtitle: Battlefield to Desktop
 date: April 28 2025
 keywords: artificial intelligence, automated warfare, automated decision making, generative AI, intersectional AI, critical AI, artistic research
 ---
+# Credits
+
+Design, programming, research, writing: Sarah Ciston.
+
+Graph icons (Noun Project, CC BY): Amethyst Studio, Anggara Putra, bsd studio, Creative Stall, Dan Hetteix, Dewi Novita Sari, Dierys Design, diyah farida, Edy Susanto, Frebers, Gan Khoon Lay, Good Father, H Alberto Gongora, Hye Jee Kim, Iconathon, Joanne Lush, lastspark, Laymik, Lluisa Iborra, LUTFI GANI AL ACHMAD, Mohamed Mb, Nakul Dhaka, Oleksandr Panasovskyi, P Thanga Vignesh, Pentagon88, ProSymbols, Puspa Kusuma, SAADI ALA, Srinivas Agra, Sulistiana, Valentin Cazin, Vectors Market, Wartina Anggraeni
+
 
 # Full Bibliography
 

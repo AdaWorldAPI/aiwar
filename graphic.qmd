@@ -124,13 +124,13 @@ gv.d3(g,
         node_image_size_factor=2,
         show_node_label_border=False,
         show_edge_label_border=False,
-        # node_label_rotation=0
+        node_label_rotation=15,
         # node_label_font='Arial',
         use_x_positioning_force = True,
         x_positioning_force_strength = 0.11,
         use_y_positioning_force = True,
         y_positioning_force_strength = 0.11,
-        # use_centering_force = False,
+        use_centering_force = False,
 )
 ```
 <!-- {.} -->
@@ -168,5 +168,65 @@ plt.show(g)
 -->
 
 
+<!-- ```{python}
+#| label: fig-chord
+##| fig-cap: "Temperature and ozone level."
 
+import pandas as pd
+from pandas import Series, DataFrame
+import networkx as nx
+
+
+# create graph with edges from csv import
+Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
+Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
+Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
+Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
+edges = pd.concat(all_edges)
+
+nodes = []
+# assign data to nodes (stakeholders)
+Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
+Stakeholders = Stakeholders.T # transforms from long to wide table
+Stakeholders.index_col = 'id'
+
+StakeDict = Stakeholders.to_dict()
+# pprint((StakeDict))
+
+for d in StakeDict:
+    nodes.append(StakeDict[d]['id'])
+    # g.nodes[StakeDict[d]['id']].update(StakeDict[d]) 
+
+# assign data to nodes (systems)
+Systems = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Systems")
+Systems = Systems.T # transforms from long to wide table
+Systems.index_col = 'id'
+
+SysDict = Systems.to_dict()
+
+for d in SysDict:
+    nodes.append(SysDict[d]['id'])
+    # g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
+
+Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")
+Civic = Civic.T # transforms from long to wide table
+Civic.index_col = 'id'
+
+CivDict = Civic.to_dict()
+
+for d in CivDict:
+    nodes.append(CivDict[d]['id'])
+    # g.nodes[CivDict[d]['id']].update(CivDict[d])
+
+
+# nodes = NodesList #data['nodes']
+# links = EdgesList #data['links']
+
+nodes_df = pd.DataFrame(nodes)
+links_df = pd.DataFrame(edges)
+
+
+
+``` -->
 
