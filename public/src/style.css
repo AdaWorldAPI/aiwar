@@ -1,3 +1,21 @@
+@font-face {
+  font-family: 'WEBD';
+  font-weight: normal;
+  src:url('./VTCDuBois-Light.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'WEBD';
+  font-weight: bold;
+  src:url('./VTCDuBois-Regular.otf') format('opentype');
+}
+
+
+:root {
+  font-family: 'WEBD', monospace,  !important;
+  quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
 h1,h2,h3,h4 {
     margin-top: 30px;
     margin-bottom: 30px;
@@ -39,6 +57,7 @@ h1,h2,h3,h4 {
 
 .g-box {
     width: 1250px;
+    transform: translate(-250px, 0);
 }
 
 .caption {

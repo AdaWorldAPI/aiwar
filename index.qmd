@@ -76,7 +76,7 @@ for d in HistDict:
     g.nodes[HistDict[d]['id']].update(HistDict[d])
 
 # test nodes
-# print(g.nodes.data())
+print(g.nodes.data())
 # print(g.nodes['Lavender']['nounKey'])
 
 # visual settings
@@ -102,7 +102,7 @@ for community, color in zip(communities, colors):
     g.nodes[node]['color'] = color #add edges to this too
 
 gv.d3(g, 
-        graph_height=600,
+        graph_height=800,
         zoom_factor=0.8,
         show_details=False,
         show_details_toggle_button=True,
@@ -130,7 +130,7 @@ gv.d3(g,
         show_node_label_border=False,
         show_edge_label_border=False,
         # node_label_rotation=0
-        # node_label_font='Arial',
+        node_label_font='Arial',
         use_x_positioning_force = True,
         x_positioning_force_strength = 0.11,
         use_y_positioning_force = True,
@@ -179,3 +179,4 @@ Project Bibliography: [References](about.html#full-bibliography)
 Project Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
 Project [Credits and Acknowledgments](about.html#credits)
+//

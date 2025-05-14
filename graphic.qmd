@@ -4,7 +4,7 @@ subtitle: Battlefield to Desktop
 date: February 15 2025
 ---
 
-### All things are delicately interconnected.
+<!-- ### All things are delicately interconnected. -->
 
 <!-- Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
 
@@ -70,6 +70,16 @@ CivDict = Civic.to_dict()
 for d in CivDict:
     g.nodes[CivDict[d]['id']].update(CivDict[d])
 
+# assign data to nodes (historical)
+Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
+Hist = Hist.T # transforms from long to wide table
+Hist.index_col = 'id'
+
+HistDict = Hist.to_dict()
+
+for d in HistDict:
+    g.nodes[HistDict[d]['id']].update(HistDict[d])
+    
 # test nodes
 # print(g.nodes.data())
 # print(g.nodes['Lavender']['nounKey'])
@@ -81,10 +91,10 @@ gg['node_opacity'] = 0 #.75
 # gg['node_shape'] = 'rectangle'
 # gg['node_border_size'] = 0
 gg['edge_label_size'] = 5
-gg['node_label_size'] = 8
+gg['node_label_size'] = 6
 # gg['node_color'] = 'gray'
 # gg['border_size'] = 0
-# gg['node_click'] = 'Details: $hover'
+gg['node_click'] = 'Details: $hover'
 
 # centrality = nx.algorithms.degree_centrality(g)
 # nx.set_node_attributes(g, centrality, 'size')
@@ -105,16 +115,16 @@ gv.three(g,
     show_edge_label=True, 
     edge_label_data_source='label', 
     edge_curvature=0,
-        show_details=False,
-        show_details_toggle_button=True,
-        node_hover_neighborhood=True,
-        node_drag_fix=True,
-        show_node_image=True,
-        node_image_size_factor=2,
-        # show_node_label_border=True,
-        # show_edge_label_border=True,
-        # node_hover_tooltip=True,
-        # edge_hover_tooltip=True,
+    show_details=False,
+    show_details_toggle_button=False,
+    node_hover_neighborhood=False,
+    node_drag_fix=False,
+    show_node_image=True,
+    node_image_size_factor=1.8,
+    show_node_label_border=False,
+    show_edge_label_border=False,
+    node_hover_tooltip=False,
+    edge_hover_tooltip=False,
         # many_body_force_strength=- 400.0,
         # many_body_force_theta=0.9,
         # node_label_font='Arial',

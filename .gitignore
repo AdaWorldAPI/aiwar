@@ -2,3 +2,4 @@
 /.quarto/
 /src
 *.vdoc.py
+*.otf
