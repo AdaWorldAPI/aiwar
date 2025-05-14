@@ -1,7 +1,7 @@
 ---
 title: AI War Cloud
 subtitle: Battlefield to Desktop
-date: Mar 1 2025
+# date: Mar 1 2025
 keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
 **AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
@@ -171,8 +171,11 @@ display(Markdown(md_table))
 
 :::
 
-![ML Decision Tasks](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
+![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
+
+
+Project Bibliography: [References](about.html#full-bibliography)
 
 Project Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
-Project Bibliography: [References](bibliography.html)
+Project [Credits and Acknowledgments](about.html#credits)
