@@ -23,40 +23,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -66,10 +32,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="chart_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="chart_files/libs/quarto-html/anchor.min.js"></script>
 <link href="chart_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="chart_files/libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="chart_files/libs/quarto-html/quarto-syntax-highlighting-17030e90bab42484223df7d71a08a9a8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="chart_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="chart_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="chart_files/libs/bootstrap/bootstrap-81e35ebdb4125010edbabe6010586085.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="chart_files/libs/bootstrap/bootstrap-b9e38ad7d7cabd0bb1ffe6c7f2310fa4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script type="module" src="chart_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="chart_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -126,37 +92,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="37e2b0cd" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import seaborn as sns</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># import ipywidgets as w</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import display</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># w.IntSlider()</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># one = w.IntSlider(min=0, max=10)</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># two = w.IntSlider(min=0, max=100)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># three = w.IntSlider(min=0, max=1000)</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># ui = w.HBox([one,two,three])</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># def func(x,y,z):</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#     print(f"The first value is: {x + 2}")</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#     print(f"The first value is: {y * 2}")</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#     print(f"The first value is: {x ** 2}")</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># out = w.interactive_output(func, {'x': one, 'y': two, 'z': three})</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># display(ui, out)</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># dd = widgets.Dropdown(</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">#     options=categorical_columns,</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">#     value=categorical_columns[0],</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">#     description='select'</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-</div>
+<!-- ```{python} -->
+<!-- # import seaborn as sns
+# import ipywidgets as w
+# from IPython.display import display
+
+# w.IntSlider()
+
+# one = w.IntSlider(min=0, max=10)
+# two = w.IntSlider(min=0, max=100)
+# three = w.IntSlider(min=0, max=1000)
+
+# ui = w.HBox([one,two,three])
+
+# def func(x,y,z):
+#     print(f"The first value is: {x + 2}")
+#     print(f"The first value is: {y * 2}")
+#     print(f"The first value is: {x ** 2}")
+
+# out = w.interactive_output(func, {'x': one, 'y': two, 'z': three})
+
+# display(ui, out)
+
+# dd = widgets.Dropdown(
+#     options=categorical_columns,
+#     value=categorical_columns[0],
+#     description='select'
+# ) -->
+<!-- ``` -->
 <!-- ```{rust}
 fn main(){
     println!("ruuuuuust");
@@ -330,90 +293,26 @@ fn main(){
 [^police]: police 🚔👮🏻‍♂️
 [^machineLearning]: machineLearning 🎰
 [^dataset]: dataset 🗂️ -->
-<p>🪪 ID 💳 creditCard 📡 remoteSensing</p>
-<script>
-// import tippy, {createSingleton} from 'tippy.js';
-
-function getIcons(iconset){
-   let results = Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv", {
-        download: true,
-        header: true,
-        dynamicTyping: true,
-        complete: function(results){
-            iconset(results.data) //callback
-            console.log(results.data)
-        }
-    })
-}
-
-function useIcons(iconList){
-    iconList.forEach(insertIcons)
-    iconList.forEach(makePopUp)
-}
-
-// TO-DO make programmatic
-
-// for image insert into markdown programmatically 
-
-// 
-// `![](./assets/` + (icon.file)+ `){.icon .` + (icon.className) + `} [^` + (icon.className) + `]`
-
-function insertIcons(icon){
-    let main = document.getElementById('quarto-document-content')
-    let img = document.createElement("IMG")
-    img.classList.add("icon")
-    img.classList.add(icon.className) // this gets error "DOMTokenList.add: The token cannot contain white space."
-    // img.id = name
-    img.src = `./assets/` + icon.file
-    main.appendChild(img)
-}
-
-// for popups
-
-function makePopUp(icon){
-    let iconId = '.' + icon.className
-
-    tippy(iconId, {
-        content: icon.infoText,
-    })
-        // {content: infoText}
-        // placement: 'top',
-        // arrow: 'small',
-        // theme: 'light',
-        // allowHTML: true,
-}
-
-
-
-//sample
-tippy('.police', {
-    content: '🚔👮🏻‍♂️ This is about the police image.'
-});
-
-// uncomment to run popover scripts
-// let go = getIcons(useIcons)
-
-
-// name = String(name).replace(/\s/,'')
-// hasSpace = /\s/.test(name)
-// console.log("has space? ", hasSpace, typeof name)
-
-// for (let i in iconList){
-//     let name = String(iconList[i].className)
-//     let infoText = String(iconList[i].infoText)
-//     makePopUp(name, iconList[i].infoText)
-// }
-
-// const tippyInstances = tippy()
-// const singleton = createSingleton(tippyInstances, {
-//     placement: 'top',
-//     arrow: 'small',
-//     theme: 'light',
-//     allowHTML: true,
-//     // appendTo: document.body
-// })
-
-</script>
+<!-- 🪪 ID
+💳 creditCard 
+📡 remoteSensing -->
+<!-- <script> -->
+<p>// import tippy, {createSingleton} from ‘tippy.js’;</p>
+<p>// function getIcons(iconset){ // let results = Papa.parse(“https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv”, { // download: true, // header: true, // dynamicTyping: true, // complete: function(results){ // iconset(results.data) //callback // console.log(results.data) // } // }) // }</p>
+<p>// function useIcons(iconList){ // iconList.forEach(insertIcons) // iconList.forEach(makePopUp) // }</p>
+<p>// TO-DO make programmatic</p>
+<p>// for image insert into markdown programmatically</p>
+<p>// // <code>![](./assets/</code> + (icon.file)+ <code>){.icon .</code> + (icon.className) + <code>} [^</code> + (icon.className) + <code>]</code></p>
+<p>// function insertIcons(icon){ // let main = document.getElementById(‘quarto-document-content’) // let img = document.createElement(“IMG”) // img.classList.add(“icon”) // img.classList.add(icon.className) // this gets error “DOMTokenList.add: The token cannot contain white space.” // // img.id = name // img.src = <code>./assets/</code> + icon.file // main.appendChild(img) // }</p>
+<p>// for popups</p>
+<p>// function makePopUp(icon){ // let iconId = ‘.’ + icon.className</p>
+<p>// tippy(iconId, { // content: icon.infoText, // }) // // {content: infoText} // // placement: ‘top’, // // arrow: ‘small’, // // theme: ‘light’, // // allowHTML: true, // }</p>
+<p>//sample // tippy(‘.police’, { // content: ‘🚔👮🏻‍♂️ This is about the police image.’ // });</p>
+<p>// uncomment to run popover scripts // let go = getIcons(useIcons)</p>
+<p>// name = String(name).replace(//,’’) // hasSpace = //.test(name) // console.log(“has space?”, hasSpace, typeof name)</p>
+<p>// for (let i in iconList){ // let name = String(iconList[i].className) // let infoText = String(iconList[i].infoText) // makePopUp(name, iconList[i].infoText) // }</p>
+<p>// const tippyInstances = tippy() // const singleton = createSingleton(tippyInstances, { // placement: ‘top’, // arrow: ‘small’, // theme: ‘light’, // allowHTML: true, // // appendTo: document.body // })</p>
+<!-- </script> -->
 
 </main>
 <!-- /main column -->

@@ -7,9 +7,11 @@ keywords: artificial intelligence, artistic research, automated decision making,
 **AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
 
 ```{python}
+# | echo: false
+# | column: page
 # | label: fig-graph
 # | fig-cap: "AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries."
-# | class: cell g-box
+# | scroll: 800px
 
 import pandas as pd
 from pandas import Series, DataFrame
@@ -76,7 +78,7 @@ for d in HistDict:
     g.nodes[HistDict[d]['id']].update(HistDict[d])
 
 # test nodes
-print(g.nodes.data())
+# print(g.nodes.data())
 # print(g.nodes['Lavender']['nounKey'])
 
 # visual settings
@@ -142,41 +144,83 @@ gv.d3(g,
 
 When the bots, recommender systems, and automated agents many people use daily are the same technologies used to wage war, how should we understand and hold these systems to account? Ultimately, what responsibilities do tech makers and users have in choosing AI tools, when their development also leads to deadly outcomes at massive scales? With the spotlight now on systems like Ukraine's Palantir MetaConstellation and Israel's Lavender, the stakes for machine learning tasks are increasingly urgent and personal. This project examines the specific machine learning tasks used in military "AI Decision Support Systems" (AI-DSS). These combine massive amounts of data and processing to help make choices about who lives or dies, speeding up the process exponentially. The research presents a database that details how the training datasets, models, and inferences military tools rely on are the very same types used by consumers. It shows how these are also deployed by, or even upon, citizens of the countries that first developed them, after they are tested on vulnerable foreign populations in conflict zones. 
 
-
-::: {.cell}
-
 ```{python}
+# | echo: false
+# | column: page
+# | label: tbl-aiwartable
+# | tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
+## | tbl-colwidths: [3,1,3,3,3,3,1,5]
+
+
+from IPython.display import display, HTML, Markdown
+from tabulate import tabulate
+import pandas as pd
+from itables import show, options as opt
+
+df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
+
+df = df.drop(['Source', 'URL', 'Reference', 'Link'], axis=1)  
+
+data = df.head(43)
+# systems = df.count
+
+# options.buttons = [ 'copy', 'excel', 'pdf']
+opt.paging = False
+opt.scrollY="800px"
+opt.scrollCollapse=True
+opt.columnDefs=[{"width": "20%", "targets": [3,4,5]}]
+# opt.width='10%'
+opt.autoWidth = True
+# opt.classes = "cell"
+opt.layout = {  'topEnd': 'search', 
+                'topStart': 'paging',
+                'bottomStart': 'info',
+                'bottomEnd': 'pageLength' }
+# opt.lengthMenu = [20,50,100]
+# opt.column_filters = 'header'
+
+show(data, classes="display wrap compact")
+
+```
+
+<!--{.cell}-->
+<!-- ::: {.column-page}  -->
+
+<!-- ```{python}
 #| echo: false
+#| column: page
 #| label: tbl-aiwar
 #| tbl-cap-location: top
 #| tbl-cap-align: left
 #| tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
 #| tbl-colwidths: [30,10,30,125,125,125,125,75]
+#| class: cell
 
 from IPython.display import display, HTML, Markdown
+# from itables import show
 from tabulate import tabulate
 import pandas as pd
 
 df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
 
-df = df.drop(['Source', 'URL', 'Reference'], axis=1)    
+dfDisp = df.drop(['Source', 'URL', 'Reference', 'Link'], axis=1)    
 
-md_table = df.head(43).to_markdown(
+md_table = dfDisp.head(43).to_markdown(
         index=False, 
         headers="keys", 
         )
 
-display(Markdown(md_table))
-```
+# display(Markdown(md_table))
+display(dfDisp.head(43))
+``` -->
 
-:::
+<!-- ::: -->
 
-![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .full-width }
-
+![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .column-page }
+<!-- .full-width -->
 
 Project Bibliography: [References](about.html#full-bibliography)
 
 Project Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
 Project [Credits and Acknowledgments](about.html#credits)
-//

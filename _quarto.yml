@@ -18,12 +18,14 @@ format:
   html: 
     theme: 
       - cosmo
-      - brand
+      # - brand
+      - src/style.scss
     toc: true
     toc-title: "Contents"
     code-fold: true
     code-annotations: hover
-    css: src/style.css
+    css:
+      - src/style.css 
     number-sections: false
     reference-location: margin
     toc-location: left

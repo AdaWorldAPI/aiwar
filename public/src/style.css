@@ -1,19 +1,17 @@
 @font-face {
-  font-family: 'WEBD';
+  font-family: 'IBM Plex Mono';
   font-weight: normal;
-  src:url('./VTCDuBois-Light.otf') format('opentype');
+  src:url('./IBMPlexMono-Regular.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'WEBD';
+  font-family: 'IBM Plex Mono';
   font-weight: bold;
-  src:url('./VTCDuBois-Regular.otf') format('opentype');
+  src:url('./IBMPlexMono-SemiBold.ttf') format('truetype');
 }
 
-
-:root {
-  font-family: 'WEBD', monospace,  !important;
-  quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+* {
+    background-color: whitesmoke;
 }
 
 h1,h2,h3,h4 {
@@ -24,17 +22,18 @@ h1,h2,h3,h4 {
 .cell {
     display: block;
     height: 800px;
-    width: 1250px; 
+    font-size: small;
+    /* width: 1250px;  */
     margin-top: 50px;
     margin-bottom: 150px;
 }
 
-.full-width {
+/* .full-width {
     display: block;
     width: 1250px;
     transform: translate(-150px, 0);
 
-}
+} */
 
 h1,h2,h3,h4 {
     margin-top: 30px;
@@ -42,10 +41,10 @@ h1,h2,h3,h4 {
 }
 
 /* .cell { */
-#tbl-aiwar {
+/* #tbl-aiwar {
     margin-left: -30px;
     transform: translate(-200px, 0);
-}
+} */
 
 .icon {
     width: 75px;
@@ -55,11 +54,11 @@ h1,h2,h3,h4 {
     width: 33px;
 }
 
-.g-box {
+/* .g-box {
     width: 1250px;
     transform: translate(-250px, 0);
-}
+} */
 
 .caption {
-    font-size: smaller;
+    font-size: small;
 }

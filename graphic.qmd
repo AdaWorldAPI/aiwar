@@ -10,7 +10,7 @@ date: February 15 2025
 
 a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors. -->
 
-
+3D version of the network graph
 
 ```{python}
 # | label: fig-graph

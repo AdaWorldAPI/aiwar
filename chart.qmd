@@ -8,8 +8,8 @@ include-in-header:
           <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ---
 
-```{python}
-# import seaborn as sns
+<!-- ```{python} -->
+<!-- # import seaborn as sns
 # import ipywidgets as w
 # from IPython.display import display
 
@@ -34,11 +34,11 @@ include-in-header:
 #     options=categorical_columns,
 #     value=categorical_columns[0],
 #     description='select'
-# )
+# ) -->
 
 
 
-```
+<!-- ``` -->
 
 <!-- ```{rust}
 fn main(){
@@ -223,30 +223,30 @@ fn main(){
 [^machineLearning]: machineLearning 🎰
 [^dataset]: dataset 🗂️ -->
 
-🪪 ID
+<!-- 🪪 ID
 💳 creditCard 
-📡 remoteSensing
+📡 remoteSensing -->
 
 
-<script>
+<!-- <script> -->
 // import tippy, {createSingleton} from 'tippy.js';
 
-function getIcons(iconset){
-   let results = Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv", {
-        download: true,
-        header: true,
-        dynamicTyping: true,
-        complete: function(results){
-            iconset(results.data) //callback
-            console.log(results.data)
-        }
-    })
-}
+// function getIcons(iconset){
+//    let results = Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv", {
+//         download: true,
+//         header: true,
+//         dynamicTyping: true,
+//         complete: function(results){
+//             iconset(results.data) //callback
+//             console.log(results.data)
+//         }
+//     })
+// }
 
-function useIcons(iconList){
-    iconList.forEach(insertIcons)
-    iconList.forEach(makePopUp)
-}
+// function useIcons(iconList){
+//     iconList.forEach(insertIcons)
+//     iconList.forEach(makePopUp)
+// }
 
 // TO-DO make programmatic
 
@@ -255,37 +255,37 @@ function useIcons(iconList){
 // 
 // `![](./assets/` + (icon.file)+ `){.icon .` + (icon.className) + `} [^` + (icon.className) + `]`
 
-function insertIcons(icon){
-    let main = document.getElementById('quarto-document-content')
-    let img = document.createElement("IMG")
-    img.classList.add("icon")
-    img.classList.add(icon.className) // this gets error "DOMTokenList.add: The token cannot contain white space."
-    // img.id = name
-    img.src = `./assets/` + icon.file
-    main.appendChild(img)
-}
+// function insertIcons(icon){
+//     let main = document.getElementById('quarto-document-content')
+//     let img = document.createElement("IMG")
+//     img.classList.add("icon")
+//     img.classList.add(icon.className) // this gets error "DOMTokenList.add: The token cannot contain white space."
+//     // img.id = name
+//     img.src = `./assets/` + icon.file
+//     main.appendChild(img)
+// }
 
 // for popups
 
-function makePopUp(icon){
-    let iconId = '.' + icon.className
+// function makePopUp(icon){
+//     let iconId = '.' + icon.className
 
-    tippy(iconId, {
-        content: icon.infoText,
-    })
-        // {content: infoText}
-        // placement: 'top',
-        // arrow: 'small',
-        // theme: 'light',
-        // allowHTML: true,
-}
+//     tippy(iconId, {
+//         content: icon.infoText,
+//     })
+//         // {content: infoText}
+//         // placement: 'top',
+//         // arrow: 'small',
+//         // theme: 'light',
+//         // allowHTML: true,
+// }
 
 
 
 //sample
-tippy('.police', {
-    content: '🚔👮🏻‍♂️ This is about the police image.'
-});
+// tippy('.police', {
+//     content: '🚔👮🏻‍♂️ This is about the police image.'
+// });
 
 // uncomment to run popover scripts
 // let go = getIcons(useIcons)
@@ -310,4 +310,4 @@ tippy('.police', {
 //     // appendTo: document.body
 // })
 
-</script>
+<!-- </script> -->
