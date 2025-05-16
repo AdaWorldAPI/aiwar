@@ -22,6 +22,8 @@ No single researcher or maker could encompass the range of intersecting expertis
 
 **Graph icons** (Noun Project, CC BY): Amethyst Studio, Anggara Putra, bsd studio, Creative Stall, Dan Hetteix, Dewi Novita Sari, Dierys Design, diyah farida, Edy Susanto, Frebers, Gan Khoon Lay, Good Father, H Alberto Gongora, Hye Jee Kim, Iconathon, Joanne Lush, lastspark, Laymik, Lluisa Iborra, LUTFI GANI AL ACHMAD, Mohamed Mb, Nakul Dhaka, Oleksandr Panasovskyi, P Thanga Vignesh, Pentagon88, ProSymbols, Puspa Kusuma, SAADI ALA, Srinivas Agra, Sulistiana, Valentin Cazin, Vectors Market, Wartina Anggraeni.
 
+**Additional image and video credits**: [Airstrike footage, IDF press releases via reddit](https://www.reddit.com/r/CombatFootage/comments/17m01vy/idf_newly_released_gaza_airstrike_compilation/); Iris scan in a supermarket in the Zaatari refugee camp, copyright [Muhammad Hamed/​Reuters](https://www.zeit.de/digital/datenschutz/2017-12/biometrie-fluechtlinge-cpams-iris-erkennung-zwang); news stories in [Kyle Wiggers for TechCrunch](https://techcrunch.com/2024/11/04/meta-says-its-making-its-llama-models-available-for-us-national-security-applications/), [Ryan Grim and Waqas Ahmed for DropSiteNews](https://www.dropsitenews.com/p/microsoft-azure-israel-top-customer-ai-cloud), and [Rebecca Bellan for Tech Crunch](https://techcrunch.com/2023/03/13/microsoft-lays-off-an-ethical-ai-team-as-it-doubles-down-on-openai/); company logos from respective companies.
+
 # Full Bibliography
 
 <div class="csl-bib-body" style="line-height: 1.35; margin-left: 2em; text-indent:-2em;">
