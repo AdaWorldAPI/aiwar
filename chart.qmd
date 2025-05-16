@@ -8,6 +8,114 @@ include-in-header:
           <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ---
 
+```{r}
+#| label: fig-ChordChart
+#| fig-cap: ""
+#| warning: false
+
+library(readODS)
+library(ggraph)
+library(igraph)
+# library(visNetwork)
+
+stakeholders = read_ods(
+    path = './data/aiwc.ods',
+    sheet = 5,
+    col_names = TRUE,
+    col_types = NULL,
+    na = "",
+    skip = 0,
+    formula_as_formula = FALSE,
+    range = "B2:B12",
+    row_names = FALSE,
+    strings_as_factors = FALSE,
+    verbose = FALSE,
+    as_tibble = TRUE,
+    .name_repair = "unique",
+    ods_format = c("auto", "ods", "fods"),
+    guess = FALSE,
+    trim_ws = TRUE,
+    n_max = Inf
+)
+
+systems = read_ods(
+    path = './data/aiwc.ods',
+    sheet = 2,
+    col_names = TRUE,
+    col_types = NULL,
+    na = "",
+    skip = 0,
+    formula_as_formula = FALSE,
+    range = "B2:B12",
+    row_names = FALSE,
+    strings_as_factors = FALSE,
+    verbose = FALSE,
+    as_tibble = TRUE,
+    .name_repair = "unique",
+    ods_format = c("auto", "ods", "fods"),
+    guess = FALSE,
+    trim_ws = TRUE,
+    n_max = Inf
+)
+
+types = read_ods(
+    path = './data/aiwc.ods',
+    sheet = 11,
+    col_names = TRUE,
+    col_types = NULL,
+    na = "",
+    skip = 0,
+    formula_as_formula = FALSE,
+    range = "B2:B12",
+    row_names = FALSE,
+    strings_as_factors = FALSE,
+    verbose = FALSE,
+    as_tibble = TRUE,
+    .name_repair = "unique",
+    ods_format = c("auto", "ods", "fods"),
+    guess = FALSE,
+    trim_ws = TRUE,
+    n_max = Inf
+)
+
+# print(stakeholders)
+
+d1 <- data.frame(from="origin", to=paste("group", seq(1,10), sep="")) #"origin" "group" systems-> stakeholders?
+d2 <- data.frame(from=rep(d1$to, each=10), to=paste("subgroup", seq(1,100), sep="_"))
+hierarchy <- rbind(d1, d2)
+
+vertices <- data.frame(name = unique(c(as.character(hierarchy$from), as.character(hierarchy$to))) )
+
+# Create a graph object with the igraph library
+mygraph <- graph_from_data_frame( hierarchy, vertices=vertices )
+
+# With igraph: 
+plot(mygraph, vertex.label="", edge.arrow.size=0, vertex.size=2)
+
+# With ggraph:
+ggraph(mygraph, layout = 'dendrogram', circular = FALSE) + 
+  geom_edge_link() +
+  theme_void()
+ 
+ggraph(mygraph, layout = 'dendrogram', circular = TRUE) + 
+  geom_edge_diagonal() +
+  theme_void()
+
+
+# Create a graph from an adjacency matrix
+# data <- matrix(sample(0:2, 25, replace = TRUE), nrow = 5)
+# colnames(data) <- rownames(data) <- LETTERS[1:5]
+# network <- graph_from_adjacency_matrix(data)
+
+
+
+
+# ggplot(airquality, aes(Temp, Ozone)) + 
+#   geom_point() + 
+#   geom_smooth(method = "loess")
+```
+
+
 <!-- ```{python} -->
 <!-- # import seaborn as sns
 # import ipywidgets as w
