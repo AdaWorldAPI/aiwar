@@ -1,0 +1,45 @@
+---
+# title: "Building the<br>AI War Cloud"
+# subtitle: "Dr. Sarah Ciston"
+# author: "CDH Open 12 June 2025"
+format: 
+    revealjs:
+        theme: "serif"
+        smaller: true
+        bottom: true
+        # center-title-slide: false
+        footer: "sarah@sarahciston.com"
+---
+
+# Building the<br>AI War Cloud {.center}
+
+Dr. Sarah Ciston
+
+CDH Open 12 June 2025 
+
+## Research question
+
+AI war cloud database
+
+## Methodology
+
+:::: {.columns}
+
+::: {.column width="40%"}
+Left column
+:::
+
+::: {.column width="60%"}
+Right column
+:::
+
+::::
+
+## Discussion
+
+More stuff
+
+## Impact
+
+The end
+

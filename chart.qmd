@@ -3,159 +3,268 @@ title: AI War Cloud Visual
 subtitle: Battlefield to Desktop
 date: February 15 2025
 keywords: artificial intelligence, automated warfare, automated decision making, generative AI, intersectional AI, critical AI, artistic research
-include-in-header:
-      - text: |
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ---
 
-```{r}
-#| label: fig-ChordChart
-#| fig-cap: ""
-#| warning: false
+```{python}
+# | echo: false
+# | column: page
+# | label: fig-graph
+# | fig-cap: "AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries."
+# | scroll: 800px
 
-library(readODS)
-library(ggraph)
-library(igraph)
-# library(visNetwork)
+import plotly.express as px
+import pandas as pd
+from pandas import Series, DataFrame
+import networkx as nx
+import matplotlib.pyplot as plt
+# import gravis as gv
+from pprint import pprint
+# from pycirclize import Circos
+import plotly.io as pio # needed so plotly renders
+pio.renderers.default = "iframe_connected" # needed so plotly renders
 
-stakeholders = read_ods(
-    path = './data/aiwc.ods',
-    sheet = 5,
-    col_names = TRUE,
-    col_types = NULL,
-    na = "",
-    skip = 0,
-    formula_as_formula = FALSE,
-    range = "B2:B12",
-    row_names = FALSE,
-    strings_as_factors = FALSE,
-    verbose = FALSE,
-    as_tibble = TRUE,
-    .name_repair = "unique",
-    ods_format = c("auto", "ods", "fods"),
-    guess = FALSE,
-    trim_ws = TRUE,
-    n_max = Inf
-)
+# create graph with edges from csv import
+Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
+Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
+Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
+Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
+Edges = pd.concat(all_edges)
 
-systems = read_ods(
-    path = './data/aiwc.ods',
-    sheet = 2,
-    col_names = TRUE,
-    col_types = NULL,
-    na = "",
-    skip = 0,
-    formula_as_formula = FALSE,
-    range = "B2:B12",
-    row_names = FALSE,
-    strings_as_factors = FALSE,
-    verbose = FALSE,
-    as_tibble = TRUE,
-    .name_repair = "unique",
-    ods_format = c("auto", "ods", "fods"),
-    guess = FALSE,
-    trim_ws = TRUE,
-    n_max = Inf
-)
+g = nx.from_pandas_edgelist(Edges, 
+                            source='source', 
+                            target='target', 
+                            edge_attr=['label','weight'], 
+                            create_using=nx.Graph(), #DiGraph
+                            edge_key=False)
 
-types = read_ods(
-    path = './data/aiwc.ods',
-    sheet = 11,
-    col_names = TRUE,
-    col_types = NULL,
-    na = "",
-    skip = 0,
-    formula_as_formula = FALSE,
-    range = "B2:B12",
-    row_names = FALSE,
-    strings_as_factors = FALSE,
-    verbose = FALSE,
-    as_tibble = TRUE,
-    .name_repair = "unique",
-    ods_format = c("auto", "ods", "fods"),
-    guess = FALSE,
-    trim_ws = TRUE,
-    n_max = Inf
-)
+# print(g.edges())
 
-# print(stakeholders)
+# assign data to nodes (stakeholders)
+Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
+Stakeholders = Stakeholders.T # transforms from long to wide table
+Stakeholders.index_col = 'id'
 
-d1 <- data.frame(from="origin", to=paste("group", seq(1,10), sep="")) #"origin" "group" systems-> stakeholders?
-d2 <- data.frame(from=rep(d1$to, each=10), to=paste("subgroup", seq(1,100), sep="_"))
-hierarchy <- rbind(d1, d2)
+StakeDict = Stakeholders.to_dict()
+# pprint((StakeDict))
 
-vertices <- data.frame(name = unique(c(as.character(hierarchy$from), as.character(hierarchy$to))) )
+for d in StakeDict:
+    g.nodes[StakeDict[d]['id']].update(StakeDict[d]) 
 
-# Create a graph object with the igraph library
-mygraph <- graph_from_data_frame( hierarchy, vertices=vertices )
+# assign data to nodes (systems)
+Systems = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Systems")
+Systems = Systems.T # transforms from long to wide table
+Systems.index_col = 'id'
 
-# With igraph: 
-plot(mygraph, vertex.label="", edge.arrow.size=0, vertex.size=2)
+SysDict = Systems.to_dict()
 
-# With ggraph:
-ggraph(mygraph, layout = 'dendrogram', circular = FALSE) + 
-  geom_edge_link() +
-  theme_void()
- 
-ggraph(mygraph, layout = 'dendrogram', circular = TRUE) + 
-  geom_edge_diagonal() +
-  theme_void()
+for d in SysDict:
+    g.nodes[SysDict[d]['id']].update(SysDict[d]) 
 
+# assign data to nodes (civic)
+Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")
+Civic = Civic.T # transforms from long to wide table
+Civic.index_col = 'id'
 
-# Create a graph from an adjacency matrix
-# data <- matrix(sample(0:2, 25, replace = TRUE), nrow = 5)
-# colnames(data) <- rownames(data) <- LETTERS[1:5]
-# network <- graph_from_adjacency_matrix(data)
+CivDict = Civic.to_dict()
+
+for d in CivDict:
+    g.nodes[CivDict[d]['id']].update(CivDict[d])
+
+# assign data to nodes (historical)
+Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
+Hist = Hist.T # transforms from long to wide table
+Hist.index_col = 'id'
+
+HistDict = Hist.to_dict()
+
+for d in HistDict:
+    g.nodes[HistDict[d]['id']].update(HistDict[d])
+
+# test nodes
+# print(g.nodes.data())
+# print(g.nodes['Lavender']['nounKey'])
 
 
 
+adjacency_matrix = nx.adjacency_matrix(g)
+G2 = nx.from_scipy_sparse_array(adjacency_matrix)
+# nx.draw_circular(G2)
+# plt.axis('equal')
 
-# ggplot(airquality, aes(Temp, Ozone)) + 
-#   geom_point() + 
-#   geom_smooth(method = "loess")
+# table_matrix = nx.to_pandas_edgelist(adjacency_matrix)
+
+# print(adjacency_matrix)
+# print(G2)
+# pd.options.display.float_format = '{:,.2f}'.format
+
+# print(adjacency_matrix)
+# print(G2)
+
+df = pd.DataFrame(adjacency_matrix)
+# df.style.format(precision=0)
+    # .pipe(make_pretty)
+# print(df)
+
+numpy_matrix = df.to_numpy()
+
+print(numpy_matrix)
+
+fig = px.imshow(numpy_matrix, aspect="auto", text_auto=False)
+
+# fig = px.imshow([[1,2,3],[4,5,6],[7,8,9]])
+
+# fig = px.imshow([[1, 20, 30],
+#                  [20, 1, 60],
+#                  [30, 60, 1]])
+
+
+fig.show()
+
+# fig.update_xaxes(side="top")
+# fig.show()
+
+# ojs_define(aj_matrix = G2)
+
+# circos = Circos.chord_diagram(
+#     G2,
+#     start=-265,
+#     end=95,
+#     space=5,
+#     r_lim=(93, 100),
+#     cmap="tab10",
+#     label_kws=dict(r=94, size=12, color="white"),
+#     link_kws=dict(ec="black", lw=0.5),
+# )
+# fig = circos.plotfig()
+
+# visual settings
+# gg = g.graph
+# gg['edge_opacity'] = 0.25
+# gg['node_opacity'] = 0 #.75
+# # gg['node_shape'] = 'rectangle'
+# # gg['node_border_size'] = 0
+# gg['edge_label_size'] = 5
+# gg['node_label_size'] = 8
+# # gg['node_color'] = 'gray'
+# # gg['border_size'] = 0
+# gg['node_click'] = 'Details: $hover'
+
+# centrality = nx.algorithms.degree_centrality(g)
+# nx.set_node_attributes(g, centrality, 'size')
+
+# communities = nx.algorithms.community.louvain_communities(g)
+# communities = nx.algorithms.community.greedy_modularity_communities(g)
+# colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
+# for community, color in zip(communities, colors):
+#   for node in community:
+#     g.nodes[node]['color'] = color #add edges to this too
+
+
+# gv.d3(g, 
+#         graph_height=800,
+#         zoom_factor=0.8,
+#         show_details=False,
+#         show_details_toggle_button=True,
+#         show_node_label=True, 
+#         node_label_data_source='name',
+#         # node_size_data_source='year',
+#         node_size_factor = 2,
+#         # use_node_size_normalization=True,
+#         # node_size_normalization_max=20,
+#         show_edge_label=True,
+#         # edge_size_data_source='size',
+#         # edge_size_normalization_max=3,
+#         # edge_size_normalization_min=0.5,
+#         edge_label_data_source='label',
+#         edge_curvature=0,
+#         node_hover_neighborhood=True,
+#         node_hover_tooltip=True,
+#         edge_hover_tooltip=True,
+#         use_collision_force=True,
+#         many_body_force_strength=- 400.0,
+#         many_body_force_theta=0.9,
+#         node_drag_fix=True,
+#         show_node_image=True,
+#         node_image_size_factor=2,
+#         show_node_label_border=False,
+#         show_edge_label_border=False,
+#         # node_label_rotation=0
+#         node_label_font='Arial',
+#         use_x_positioning_force = True,
+#         x_positioning_force_strength = 0.11,
+#         use_y_positioning_force = True,
+#         y_positioning_force_strength = 0.11,
+#         # use_centering_force = False,
+# )
 ```
 
+<!---
+```ojs
+//| echo: True
+//| output: all
+//| code-fold: True
 
-<!-- ```{python} -->
-<!-- # import seaborn as sns
-# import ipywidgets as w
-# from IPython.display import display
+// d3 = require("d3@4") 
+// XLSX = require("xlsx")
 
-# w.IntSlider()
+// x = 10
+// y = x + 5
+// console.log(y)
 
-# one = w.IntSlider(min=0, max=10)
-# two = w.IntSlider(min=0, max=100)
-# three = w.IntSlider(min=0, max=1000)
+// workbook = XLSX.read("data/aiwc.ods")
 
-# ui = w.HBox([one,two,three])
+// data = workbook.Sheets[workbook.SheetNames[0]]
 
-# def func(x,y,z):
-#     print(f"The first value is: {x + 2}")
-#     print(f"The first value is: {y * 2}")
-#     print(f"The first value is: {x ** 2}")
+// console.log('hellow orld')
+// data = FileAttachment("data/aiwc.ods").ods_format({ typed: true }).text
 
-# out = w.interactive_output(func, {'x': one, 'y': two, 'z': three})
+// data[0]
 
-# display(ui, out)
+// data = d3.csv("data/aiwc.ods", function(data {
+//     console.log(data[0])
+
+// })).ods_format({ typed: true })
+
+```
+--->
+
+
+
+
+<!-- ```{python} 
+import seaborn as sns
+import ipywidgets as w
+from IPython.display import display
+
+w.IntSlider()
+
+one = w.IntSlider(min=0, max=10)
+two = w.IntSlider(min=0, max=100)
+three = w.IntSlider(min=0, max=1000)
+
+ui = w.HBox([one,two,three])
+
+def func(x,y,z):
+    print(f"The first value is: {x + 2}")
+    print(f"The first value is: {y * 2}")
+    print(f"The first value is: {x ** 2}")
+
+out = w.interactive_output(func, {'x': one, 'y': two, 'z': three})
+
+display(ui, out)
 
 # dd = widgets.Dropdown(
 #     options=categorical_columns,
 #     value=categorical_columns[0],
 #     description='select'
-# ) -->
+# ) 
 
-
-
-<!-- ``` -->
-
-<!-- ```{rust}
-fn main(){
-    println!("ruuuuuust");
-}
 ``` -->
 
+
 <!-- ```{python}
-#| works
+# works
 
 import plotly.express as px
 import plotly.io as pio
@@ -167,255 +276,4 @@ fig = px.bar(x=["a", "b", "c"], y=[1, 3, 2])
 fig.show()
 # fig.show(renderer="svg")
 # fig.show(renderer="browser")
-``` -->
-
-
-
-<!-- ```{ojs}
-//| output: asis
-//| echo: false
-
-ldo = require("https://www.jsdelivr.com/package/npm/@ldo/ldo")
-d3 = require("d3")
-
-// const data = await d3.json()
-// const width = 600;
-// const height = 400;
-// const svg = d3.select('body').append('svg').attr('width', width).attr('height', height)
-
-md`
-
-### Some items
-1. One 
-{.icon .locationTracking}
-
-1. Two 
-{.icon .dataCenter}
-`
-``` -->
-
-<!-- ```{python}
-# from owlready2 import *
-# o = get_ontology('./data/aiwar.ttl').load()
-# for c in o.classes(): print(c.name)
-
-# import pprint
-# from rdflib import Graph, Namespace, Literal
-# from rdflib.namespace import FOAF, OWL, RDF, RDFS, XSD
-
-# g = Graph()
-# o = g.parse('./data/aiwar.ttl')
-
-## rdflib stuff
-# n = Namespace("https://example.org/aiwar#")
-# dataset = n.Dataset
-# g.add((dataset, OWL.Class, OWL.Thing))
-# g.add((dataset, OWL.NamedIndividual, Literal("AWS-T")))
-# for s, p, o in g:
-#     print (s,p,o)
-# print(len(g))
-# for i in g:
-#     pprint.pprint(i)
-
-# g.serialize(destination="./data/graph.ttl")
-
-## owlready2 stuff
-
-# with o:
-#     class System(Weapon):
-#         pass
-# for c in o.classes(): print(c.name)
-
-# o.save(file='graph.owl', format='rdfxml')
-
-# ojs_define(data = o)
-``` -->
-
-<!-- ```{playground-rust}
-fn main(){
-    println!("hell world")
-}
-
-``` -->
-<!-- ![](./assets/noun-infrastructure-6195519.png) -->
-<!-- ![](./assets/noun-punch-card-5134996.png) -->
-<!-- ![](./assets/noun-virtual-headset-7137401.png) -->
-<!-- ![](./assets/noun-chatbot7107716.png)
-![](./assets/noun-facial-recognition-4116350.png)
-![](./assets/noun-globe-1978565.png)
-![](./assets/noun-infrared-drone-4284335.png)
-![](./assets/noun-military-7338796.png)
-![](./assets/noun-neurofeedback-7447387.png)
-![](./assets/noun-photogrammetry-4284363.png)
-![](./assets/noun-pose-estimation-6860082.png)
-![](./assets/noun-ranking-6315996.png)
-![](./assets/noun-speech-recognition-1870316.png) -->
-<!-- ![](./assets/noun-ranking-6315996.png)
-![](./assets/noun-object-recognition-6963419.png)
-![](./assets/noun-locked-cloud-5565062.png)
-![](./assets/noun-satelite-5565092.png)
-![](./assets/noun-robotic-dog-5565087.png)
-![](./assets/noun-pattern-recognition-7365776.png)
-![](./assets/noun-data-filtration-6432273.png) -->
-<!-- ![](./assets/noun-) -->
-<!-- ![](./assets/noun-drone-strike-75130.png)
-![](./assets/noun-credit-card-information-2545265.png)
-![](./assets/noun-label-398432.png)
-![](./assets/noun-digital-footprint-6806678.png)
-![](./assets/noun-ai-art-6855254.png)
-![](./assets/noun-text-generation-5611856.png)
-![](./assets/noun-text-generator-6059191.png)
-![](./assets/noun-radiation-205518.png)
-![](./assets/noun-software-industry-198331.png)
-![](./assets/noun-locked-location-198286.png)
-![](./assets/noun-flagged-location-198290.png)
-![](./assets/noun-target-location-198264.png)
-![](./assets/noun-museum-198296.png)
-![](./assets/noun-fitness-tracker-6953556.png)
-![](./assets/noun-question-answering-7107719.png)
-![](./assets/noun-classification-6860055.png)
-![](./assets/noun-passport-5368372.png)
-![](./assets/noun-surveillance-monitor-6831349.png)
-![](./assets/noun-mobile-streaming-6432337.png)
-![](./assets/noun-target-data-6432306.png)
-![](./assets/noun-bomb-defusing-robot-1036305.png)
-![](./assets/noun-research-center-198322.png) -->
-<!-- ![](./assets/noun-chatbot-7107716.png)
-![](./assets/noun-remote-team-6432341.png)
-![](./assets/noun-data-science-6432260.png)
-![](./assets/noun-face-id-scan-1890640.png)
-![](./assets/noun-robot-vacuum-6793770.png)
-![](./assets/noun-turret-6749967.png)
-![](./assets/noun-target-7619584.png)
-![](./assets/noun-threat-7566001.png)
-![](./assets/noun-earthquake-damage-6326583.png)
-![](./assets/noun-police-robot-1119907.png)
-![](./assets/noun-mobile-tracking-5477710.png)
-![](./assets/noun-social-media-platform-7481620.png)
-![](./assets/noun-walkie-talkie-2052176.png)
-![](./assets/noun-relational-database-5160523.png)
-![](./assets/noun-missile-launcher-2052140.png) -->
-<!-- ![](./assets/noun-face-id-scan-1890640.png) -->
-
-<!-- ![](./assets/noun-iris-recognition-6831344.png){.icon .irisRecognition} [^irisRecognition]
-
-![](./assets/noun-data-center-2301592.png){.icon .dataCenter} [^dataCenter] 
-
-![](./assets/noun-location-analytics-1631006.png){.icon .locationTracking} [^locationTracking]
-
-![](./assets/noun-named-entity-recognition-7107707.png){.icon .namedEntityRecognition} [^namedEntityRecognition]
-
-![](./assets/noun-ai-training-data-2985134.png){.icon .trainingData} [^trainingData]
-
-![](./assets/noun-mobile-biometric-5477684.png){.icon .biometricData} [^biometricData]
-
-![](./assets/noun-networking-2909312.png){ .icon .socialNetwork }[^socialNetwork]
-
-![](./assets/noun-riot-control-national-guards-1584300.png){.icon .police} [^police]
-
-![](./assets/noun-unsupervised-ai-learning-2985149.png){.icon .machineLearning} [^machineLearning]
-
-![](./assets/noun-dataset-2985133.png){.icon .dataset} [^dataset] -->
-<!-- ![](){.icon}[^] -->
-
-<!-- for each category replace category with file path and link to info for topic -->
-
-<!-- [^irisRecognition]: irisRecognition 👁️
-[^dataCenter]: dataCenter 🗄️ 
-[^locationTracking]: locationTracking 📍 
-[^namedEntityRecognition]: namedEntityRecognition 📛 
-[^trainingData]: trainingData 🗃️
-[^biometricData]: biometricData 🫆
-[^socialNetwork]: socialNetwork 📇
-[^police]: police 🚔👮🏻‍♂️
-[^machineLearning]: machineLearning 🎰
-[^dataset]: dataset 🗂️ -->
-
-<!-- 🪪 ID
-💳 creditCard 
-📡 remoteSensing -->
-
-
-<!-- <script> -->
-// import tippy, {createSingleton} from 'tippy.js';
-
-// function getIcons(iconset){
-//    let results = Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vRTIW51BFVcagptGwrAuKAFs0SxjmGk12o9plgUY7XxleydTRD6JcLP74n-9IciJZPSV-V8L0A_ePNf/pub?output=csv", {
-//         download: true,
-//         header: true,
-//         dynamicTyping: true,
-//         complete: function(results){
-//             iconset(results.data) //callback
-//             console.log(results.data)
-//         }
-//     })
-// }
-
-// function useIcons(iconList){
-//     iconList.forEach(insertIcons)
-//     iconList.forEach(makePopUp)
-// }
-
-// TO-DO make programmatic
-
-// for image insert into markdown programmatically 
-
-// 
-// `![](./assets/` + (icon.file)+ `){.icon .` + (icon.className) + `} [^` + (icon.className) + `]`
-
-// function insertIcons(icon){
-//     let main = document.getElementById('quarto-document-content')
-//     let img = document.createElement("IMG")
-//     img.classList.add("icon")
-//     img.classList.add(icon.className) // this gets error "DOMTokenList.add: The token cannot contain white space."
-//     // img.id = name
-//     img.src = `./assets/` + icon.file
-//     main.appendChild(img)
-// }
-
-// for popups
-
-// function makePopUp(icon){
-//     let iconId = '.' + icon.className
-
-//     tippy(iconId, {
-//         content: icon.infoText,
-//     })
-//         // {content: infoText}
-//         // placement: 'top',
-//         // arrow: 'small',
-//         // theme: 'light',
-//         // allowHTML: true,
-// }
-
-
-
-//sample
-// tippy('.police', {
-//     content: '🚔👮🏻‍♂️ This is about the police image.'
-// });
-
-// uncomment to run popover scripts
-// let go = getIcons(useIcons)
-
-
-// name = String(name).replace(/\s/,'')
-// hasSpace = /\s/.test(name)
-// console.log("has space? ", hasSpace, typeof name)
-
-// for (let i in iconList){
-//     let name = String(iconList[i].className)
-//     let infoText = String(iconList[i].infoText)
-//     makePopUp(name, iconList[i].infoText)
-// }
-
-// const tippyInstances = tippy()
-// const singleton = createSingleton(tippyInstances, {
-//     placement: 'top',
-//     arrow: 'small',
-//     theme: 'light',
-//     allowHTML: true,
-//     // appendTo: document.body
-// })
-
-<!-- </script> -->
+```  -->
