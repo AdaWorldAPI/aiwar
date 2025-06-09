@@ -36,6 +36,7 @@ g = nx.from_pandas_edgelist(Edges,
 
 # print(g.edges())
 
+
 # assign data to nodes (stakeholders)
 Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
 Stakeholders = Stakeholders.T # transforms from long to wide table
