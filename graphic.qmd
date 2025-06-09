@@ -13,9 +13,10 @@ a failure of the imagination, a stuckness that embeds me powerless in a field of
 3D version of the network graph
 
 ```{python}
-# | label: fig-graph
+# | label: fig-three
 # | fig-cap: "A graphic"
-# | class: g-box
+# | scroll: 800px
+# | column: page
 
 import pandas as pd
 from pandas import Series, DataFrame
@@ -31,10 +32,10 @@ Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
 all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
 Edges = pd.concat(all_edges)
 
-g = nx.from_pandas_edgelist(Edges, 
+g = nx.from_pandas_edgelist(Edges,
                             source='source', 
                             target='target', 
-                            edge_attr=['label','weight'], 
+                            edge_attr=['label'], 
                             create_using=nx.Graph(), #DiGraph
                             edge_key=False)
 

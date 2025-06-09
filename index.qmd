@@ -30,7 +30,7 @@ Edges = pd.concat(all_edges)
 g = nx.from_pandas_edgelist(Edges, 
                             source='source', 
                             target='target', 
-                            edge_attr=['label','weight'], 
+                            edge_attr=['label'], 
                             create_using=nx.Graph(), #DiGraph
                             edge_key=False)
 
@@ -67,7 +67,7 @@ CivDict = Civic.to_dict()
 for d in CivDict:
     g.nodes[CivDict[d]['id']].update(CivDict[d])
 
-# assign data to nodes (historical)
+# assign data to nodes 
 Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
 Hist = Hist.T # transforms from long to wide table
 Hist.index_col = 'id'
