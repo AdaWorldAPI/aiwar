@@ -24,7 +24,8 @@ Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
 Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
 Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
 Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
-all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
+Edges_People = pd.read_excel("./data/aiwc.ods", sheet_name = "E_people")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection, Edges_People]
 Edges = pd.concat(all_edges)
 
 g = nx.from_pandas_edgelist(Edges, 
@@ -68,7 +69,7 @@ CivDict = Civic.to_dict()
 for d in CivDict:
     g.nodes[CivDict[d]['id']].update(CivDict[d])
 
-# assign data to nodes 
+# assign data to nodes (history)
 Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
 Hist = Hist.T # transforms from long to wide table
 Hist.index_col = 'id'
@@ -78,7 +79,17 @@ HistDict = Hist.to_dict()
 for d in HistDict:
     g.nodes[HistDict[d]['id']].update(HistDict[d])
 
-# test nodes
+# assign data to nodes (people)
+People = pd.read_excel("./data/aiwc.ods", sheet_name = "N_People")
+Peep = People.T # transforms from long to wide table
+Peep.index_col = 'id'
+
+PeepDict = Peep.to_dict()
+
+for d in Peep:
+    g.nodes[PeepDict[d]['id']].update(PeepDict[d])
+
+### test nodes
 # print(g.nodes.data())
 # print(g.nodes['Lavender']['nounKey'])
 
