@@ -17,7 +17,7 @@ Work is ongoing with systems added regularly, and source updates are welcome. Co
 
 **Design, programming, research, writing**: Sarah Ciston.
 
-**Acknowledgments**: Thank you to Claire Carroll, Kate Crawford, Ariana Dongus, Vladan Joler, Pedro Oliveira, Miller Puckette, Corbinian Ruckerbauer, Nataša Vukajlovic, Ben Wagner and the [AI Futures Lab](https://www.tudelft.nl/en/ai/ai-futures-lab), Thorsten Wetzling, Cambridge Digital Humanities, and the [Center for Advanced Internet Studies](https://www.cais-research.de/en/home/) for discussions and support that contributed to the work.
+**Acknowledgments**: Thank you to Claire Carroll, Kate Crawford, Ariana Dongus, Samir Ghosh, Vladan Joler, Pedro Oliveira, Miller Puckette, Corbinian Ruckerbauer, Nataša Vukajlovic, Ben Wagner and the [AI Futures Lab](https://www.tudelft.nl/en/ai/ai-futures-lab), Thorsten Wetzling, Cambridge Digital Humanities, and the [Center for Advanced Internet Studies](https://www.cais-research.de/en/home/) for discussions and support that contributed to the work.
 
 **Graph icons** (Noun Project, CC BY): Amethyst Studio, Anggara Putra, bsd studio, Creative Stall, Dan Hetteix, Dewi Novita Sari, Dierys Design, diyah farida, Edy Susanto, Frebers, Gan Khoon Lay, Good Father, H Alberto Gongora, Hye Jee Kim, Iconathon, Joanne Lush, lastspark, Laymik, Lluisa Iborra, LUTFI GANI AL ACHMAD, Mohamed Mb, Nakul Dhaka, Oleksandr Panasovskyi, P Thanga Vignesh, Pentagon88, ProSymbols, Puspa Kusuma, SAADI ALA, Srinivas Agra, Sulistiana, Valentin Cazin, Vectors Market, Wartina Anggraeni.
 
