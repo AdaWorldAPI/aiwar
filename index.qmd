@@ -1,7 +1,7 @@
 ---
 title: AI War Cloud
 subtitle: AI decision making from battlefield to desktop
-# date: Mar 1 2025
+# date: Aug 1 2025
 keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
 **AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
@@ -194,38 +194,7 @@ show(data, classes="display wrap compact")
 
 ```
 
-<!--{.cell}-->
-<!-- ::: {.column-page}  -->
 
-<!-- ```{python}
-#| echo: false
-#| column: page
-#| label: tbl-aiwar
-#| tbl-cap-location: top
-#| tbl-cap-align: left
-#| tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
-#| tbl-colwidths: [30,10,30,125,125,125,125,75]
-#| class: cell
-
-from IPython.display import display, HTML, Markdown
-# from itables import show
-from tabulate import tabulate
-import pandas as pd
-
-df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
-
-dfDisp = df.drop(['Source', 'URL', 'Reference', 'Link'], axis=1)    
-
-md_table = dfDisp.head(43).to_markdown(
-        index=False, 
-        headers="keys", 
-        )
-
-# display(Markdown(md_table))
-display(dfDisp.head(43))
-``` -->
-
-<!-- ::: -->
 
 ![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .column-page }
 <!-- .full-width -->
@@ -235,3 +204,5 @@ Bibliography: [References](about.html#full-bibliography)
 Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
 [Credits and Acknowledgments](about.html#credits)
+
+<!-- ![](./public/assets/noun-classification-6860055.png) -->

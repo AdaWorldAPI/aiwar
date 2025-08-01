@@ -84,3 +84,37 @@ md_table = dfDisp.head(43).to_markdown(
 # display(Markdown(md_table))
 display(dfDisp.head(43))
 ``` -->
+
+
+
+
+<!--{.cell}-->
+<!-- ::: {.column-page}  -->
+
+<!-- ```{python}
+#| echo: false
+#| column: page
+#| label: tbl-aiwar
+#| tbl-cap-location: top
+#| tbl-cap-align: left
+#| tbl-cap: "AI War Cloud Database: A collection of techno-military-industrial projects that use machine learning tasks."
+#| tbl-colwidths: [30,10,30,125,125,125,125,75]
+#| class: cell
+
+from IPython.display import display, HTML, Markdown
+# from itables import show
+from tabulate import tabulate
+import pandas as pd
+
+df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
+
+dfDisp = df.drop(['Source', 'URL', 'Reference', 'Link'], axis=1)    
+
+md_table = dfDisp.head(43).to_markdown(
+        index=False, 
+        headers="keys", 
+        )
+
+# display(Markdown(md_table))
+display(dfDisp.head(43))
+``` -->

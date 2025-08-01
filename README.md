@@ -8,6 +8,15 @@ Feedback, ideas, and potential collaborations appreciated. Please message or sen
 
 #### To-Add
 
+* [Mantacus, DIANA]
+* [AIVerse, DIANA]
+* [Quantum Systems, DIANA]
+* [dMetrics, US DIU]
+* [UnitX/DIU]
+* [ThunderForge, US DIU]
+* [Automated Damage Identification System, ScaleAI]
+
+
 * [Tactical Intelligence Targeting System (TITAN)]
 * [SixthSense]
 * [Prism Supervisor]
@@ -15,12 +24,4 @@ Feedback, ideas, and potential collaborations appreciated. Please message or sen
 * [Scylla]
 * [ChatBIT]
 * [SKYLORD]
-* [Automated Border Control System]
-* [Mantacus]
-* [AIVerse]
-* [Quantum Systems]
-* [dMetrics]
-* [UnitX]
-* [ThunderForge]
-* [Automated Damage Identification System, ScaleAI]
 * [Maersk]
