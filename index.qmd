@@ -109,11 +109,11 @@ gg['node_click'] = 'Details: $hover'
 # nx.set_node_attributes(g, centrality, 'size')
 
 # communities = nx.algorithms.community.louvain_communities(g)
-communities = nx.algorithms.community.greedy_modularity_communities(g)
-colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
-for community, color in zip(communities, colors):
-  for node in community:
-    g.nodes[node]['color'] = color #add edges to this too
+# communities = nx.algorithms.community.greedy_modularity_communities(g)
+# colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
+# for community, color in zip(communities, colors):
+#   for node in community:
+#     g.nodes[node]['color'] = color #add edges to this too
 
 gv.d3(g, 
         graph_height=800,

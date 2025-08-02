@@ -1,15 +1,18 @@
 ---
-title: AI War Cloud Visual
-subtitle: Battlefield to Desktop
-date: February 28 2025
+title: AI War Cloud
+subtitle: AI decision making from battlefield to desktop
+# date: Aug 1 2025
+keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
-
-### All things are delicately interconnected.
+**AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
 
 ```{python}
-# | label: fig-threeGraph
-# | fig-cap: "A 3D visualization of the AI War Cloud Database"
-# | class: g-box
+# | echo: false
+# | column: page
+# | label: fig-graph
+# | fig-cap: "AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries."
+## | scroll: 800px
+## | classes: cell
 
 import pandas as pd
 from pandas import Series, DataFrame
@@ -22,17 +25,19 @@ Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
 Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
 Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
 Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
-all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
+Edges_People = pd.read_excel("./data/aiwc.ods", sheet_name = "E_people")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection, Edges_People]
 Edges = pd.concat(all_edges)
 
 g = nx.from_pandas_edgelist(Edges, 
                             source='source', 
                             target='target', 
-                            edge_attr=['label','weight'], 
+                            edge_attr=['label'], 
                             create_using=nx.Graph(), #DiGraph
                             edge_key=False)
 
 # print(g.edges())
+
 
 # assign data to nodes (stakeholders)
 Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
@@ -53,8 +58,9 @@ Systems.index_col = 'id'
 SysDict = Systems.to_dict()
 
 for d in SysDict:
-    g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
+    g.nodes[SysDict[d]['id']].update(SysDict[d]) 
 
+# assign data to nodes (civic)
 Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")
 Civic = Civic.T # transforms from long to wide table
 Civic.index_col = 'id'
@@ -64,7 +70,27 @@ CivDict = Civic.to_dict()
 for d in CivDict:
     g.nodes[CivDict[d]['id']].update(CivDict[d])
 
-# test nodes
+# assign data to nodes (history)
+Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
+Hist = Hist.T # transforms from long to wide table
+Hist.index_col = 'id'
+
+HistDict = Hist.to_dict()
+
+for d in HistDict:
+    g.nodes[HistDict[d]['id']].update(HistDict[d])
+
+# assign data to nodes (people)
+People = pd.read_excel("./data/aiwc.ods", sheet_name = "N_People")
+Peep = People.T # transforms from long to wide table
+Peep.index_col = 'id'
+
+PeepDict = Peep.to_dict()
+
+for d in Peep:
+    g.nodes[PeepDict[d]['id']].update(PeepDict[d])
+
+### test nodes
 # print(g.nodes.data())
 # print(g.nodes['Lavender']['nounKey'])
 
@@ -85,16 +111,16 @@ gg['node_click'] = 'Details: $hover'
 # nx.set_node_attributes(g, centrality, 'size')
 
 # communities = nx.algorithms.community.louvain_communities(g)
-communities = nx.algorithms.community.greedy_modularity_communities(g)
-colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
-for community, color in zip(communities, colors):
-  for node in community:
-    g.nodes[node]['color'] = color #add edges to this too
+# communities = nx.algorithms.community.greedy_modularity_communities(g)
+# colors = ['#51DBD9', '#5186DB', '#51B2DB', '#51DBAB', '#515ADB', '#009ADB']
+# for community, color in zip(communities, colors):
+#   for node in community:
+#     g.nodes[node]['color'] = color #add edges to this too
 
 gv.three(g, 
-        graph_height=600,
+        graph_height=800,
         zoom_factor=0.8,
-        show_details=True,
+        show_details=False,
         show_details_toggle_button=True,
         show_node_label=True, 
         node_label_data_source='name',
@@ -123,9 +149,18 @@ gv.three(g,
         # node_label_rotation=0,
         # node_label_font='Arial',
         use_x_positioning_force = True,
-        x_positioning_force_strength = 0.11,
+        x_positioning_force_strength = 0.04,
         use_y_positioning_force = True,
-        y_positioning_force_strength = 0.11,
+        y_positioning_force_strength = 0.07,
+        use_z_positioning_force = True,
+        z_positioning_force_strength = 0.11,
         # use_centering_force = False,
 )
 ```
+
+
+Bibliography: [References](about.html#full-bibliography)
+
+Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
+
+[Credits and Acknowledgments](about.html#credits)

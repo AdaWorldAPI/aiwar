@@ -29,3 +29,7 @@ format:
     number-sections: false
     reference-location: margin
     toc-location: left
+
+execute:
+  freeze: auto
+#   debug: true

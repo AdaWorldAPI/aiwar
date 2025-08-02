@@ -5,23 +5,17 @@
       "metadata": {},
       "source": [
         "---\n",
-        "title: AI War Cloud Visual\n",
-        "subtitle: Battlefield to Desktop\n",
-        "date: February 15 2025\n",
+        "title: AI War Cloud\n",
+        "subtitle: AI decision making from battlefield to desktop\n",
+        "# date: Aug 1 2025\n",
+        "keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare\n",
         "---\n",
         "\n",
         "\n",
         "\n",
-        "\n",
-        "<!-- ### All things are delicately interconnected. -->\n",
-        "\n",
-        "<!-- Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, \n",
-        "\n",
-        "a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors. -->\n",
-        "\n",
-        "3D version of the network graph\n"
+        "**AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** \n"
       ],
-      "id": "4b0c23fd"
+      "id": "d143be8f"
     },
     {
       "cell_type": "code",
@@ -29,9 +23,10 @@
         "scroll": "800px"
       },
       "source": [
-        "#| label: fig-three\n",
-        "#| fig-cap: A graphic\n",
+        "#| echo: false\n",
         "#| column: page\n",
+        "#| label: fig-graph\n",
+        "#| fig-cap: AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries.\n",
         "\n",
         "import pandas as pd\n",
         "from pandas import Series, DataFrame\n",
@@ -44,10 +39,11 @@
         "Edges_Developed = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"E_isDevelopedBy\")\n",
         "Edges_Place = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"E_place\")\n",
         "Edges_Connection = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"E_connection\")\n",
-        "all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]\n",
+        "Edges_People = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"E_people\")\n",
+        "all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection, Edges_People]\n",
         "Edges = pd.concat(all_edges)\n",
         "\n",
-        "g = nx.from_pandas_edgelist(Edges,\n",
+        "g = nx.from_pandas_edgelist(Edges, \n",
         "                            source='source', \n",
         "                            target='target', \n",
         "                            edge_attr=['label'], \n",
@@ -55,6 +51,7 @@
         "                            edge_key=False)\n",
         "\n",
         "# print(g.edges())\n",
+        "\n",
         "\n",
         "# assign data to nodes (stakeholders)\n",
         "Stakeholders = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"N_Stakeholders\") #, header=0, index_col=0\n",
@@ -75,8 +72,9 @@
         "SysDict = Systems.to_dict()\n",
         "\n",
         "for d in SysDict:\n",
-        "    g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!\n",
+        "    g.nodes[SysDict[d]['id']].update(SysDict[d]) \n",
         "\n",
+        "# assign data to nodes (civic)\n",
         "Civic = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"N_Civic\")\n",
         "Civic = Civic.T # transforms from long to wide table\n",
         "Civic.index_col = 'id'\n",
@@ -86,7 +84,7 @@
         "for d in CivDict:\n",
         "    g.nodes[CivDict[d]['id']].update(CivDict[d])\n",
         "\n",
-        "# assign data to nodes (historical)\n",
+        "# assign data to nodes (history)\n",
         "Hist = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"N_Historical\")\n",
         "Hist = Hist.T # transforms from long to wide table\n",
         "Hist.index_col = 'id'\n",
@@ -95,6 +93,16 @@
         "\n",
         "for d in HistDict:\n",
         "    g.nodes[HistDict[d]['id']].update(HistDict[d])\n",
+        "\n",
+        "# assign data to nodes (people)\n",
+        "People = pd.read_excel(\"./data/aiwc.ods\", sheet_name = \"N_People\")\n",
+        "Peep = People.T # transforms from long to wide table\n",
+        "Peep.index_col = 'id'\n",
+        "\n",
+        "PeepDict = Peep.to_dict()\n",
+        "\n",
+        "for d in Peep:\n",
+        "    g.nodes[PeepDict[d]['id']].update(PeepDict[d])\n",
         "    \n",
         "# test nodes\n",
         "# print(g.nodes.data())\n",
@@ -188,7 +196,7 @@
         "#         use_centering_force = False,\n",
         "# )"
       ],
-      "id": "fig-three",
+      "id": "fig-graph",
       "execution_count": null,
       "outputs": []
     },
@@ -200,7 +208,7 @@
         "\n",
         "<!--\n"
       ],
-      "id": "58dd77a4"
+      "id": "191d1fd7"
     },
     {
       "cell_type": "code",
@@ -305,7 +313,7 @@
         "\n",
         "``` -->\n"
       ],
-      "id": "94377ed2"
+      "id": "9481334e"
     }
   ],
   "metadata": {

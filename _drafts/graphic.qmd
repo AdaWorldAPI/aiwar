@@ -1,22 +1,17 @@
 ---
-title: AI War Cloud Visual
-subtitle: Battlefield to Desktop
-date: February 15 2025
+title: AI War Cloud
+subtitle: AI decision making from battlefield to desktop
+# date: Aug 1 2025
+keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
-
-<!-- ### All things are delicately interconnected. -->
-
-<!-- Lately I can't shake the feeling. As each week new headlines alternate between war and destruction, and the latest AI hype, 
-
-a failure of the imagination, a stuckness that embeds me powerless in a field of powerful actors. -->
-
-3D version of the network graph
+**AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
 
 ```{python}
-# | label: fig-three
-# | fig-cap: "A graphic"
-# | scroll: 800px
+# | echo: false
 # | column: page
+# | label: fig-graph
+# | fig-cap: "AI War Cloud Database connects AI decision support systems and machine learning tasks as they are used across military and commercial industries."
+# | scroll: 800px
 
 import pandas as pd
 from pandas import Series, DataFrame
@@ -29,10 +24,11 @@ Edges_Deployed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDeployedBy")
 Edges_Developed = pd.read_excel("./data/aiwc.ods", sheet_name = "E_isDevelopedBy")
 Edges_Place = pd.read_excel("./data/aiwc.ods", sheet_name = "E_place")
 Edges_Connection = pd.read_excel("./data/aiwc.ods", sheet_name = "E_connection")
-all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection]
+Edges_People = pd.read_excel("./data/aiwc.ods", sheet_name = "E_people")
+all_edges = [Edges_Deployed, Edges_Developed, Edges_Place, Edges_Connection, Edges_People]
 Edges = pd.concat(all_edges)
 
-g = nx.from_pandas_edgelist(Edges,
+g = nx.from_pandas_edgelist(Edges, 
                             source='source', 
                             target='target', 
                             edge_attr=['label'], 
@@ -40,6 +36,7 @@ g = nx.from_pandas_edgelist(Edges,
                             edge_key=False)
 
 # print(g.edges())
+
 
 # assign data to nodes (stakeholders)
 Stakeholders = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Stakeholders") #, header=0, index_col=0
@@ -60,8 +57,9 @@ Systems.index_col = 'id'
 SysDict = Systems.to_dict()
 
 for d in SysDict:
-    g.nodes[SysDict[d]['id']].update(SysDict[d]) #this worked!!?????!!!!!
+    g.nodes[SysDict[d]['id']].update(SysDict[d]) 
 
+# assign data to nodes (civic)
 Civic = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Civic")
 Civic = Civic.T # transforms from long to wide table
 Civic.index_col = 'id'
@@ -71,7 +69,7 @@ CivDict = Civic.to_dict()
 for d in CivDict:
     g.nodes[CivDict[d]['id']].update(CivDict[d])
 
-# assign data to nodes (historical)
+# assign data to nodes (history)
 Hist = pd.read_excel("./data/aiwc.ods", sheet_name = "N_Historical")
 Hist = Hist.T # transforms from long to wide table
 Hist.index_col = 'id'
@@ -80,6 +78,16 @@ HistDict = Hist.to_dict()
 
 for d in HistDict:
     g.nodes[HistDict[d]['id']].update(HistDict[d])
+
+# assign data to nodes (people)
+People = pd.read_excel("./data/aiwc.ods", sheet_name = "N_People")
+Peep = People.T # transforms from long to wide table
+Peep.index_col = 'id'
+
+PeepDict = Peep.to_dict()
+
+for d in Peep:
+    g.nodes[PeepDict[d]['id']].update(PeepDict[d])
     
 # test nodes
 # print(g.nodes.data())
