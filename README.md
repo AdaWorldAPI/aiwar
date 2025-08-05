@@ -8,16 +8,8 @@ Feedback, ideas, and potential collaborations appreciated. Please message or sen
 
 #### To-Add
 
-* [Mantacus, DIANA]
-* [AIVerse, DIANA]
-* [Quantum Systems, DIANA]
-* [dMetrics, US DIU]
-* [UnitX/DIU]
-* [ThunderForge, US DIU]
 * [Automated Damage Identification System, ScaleAI]
-
-
-* [Tactical Intelligence Targeting System (TITAN)]
+* [Tactical Intelligence Targeting Access Node, Palantir (TITAN)]
 * [SixthSense]
 * [Prism Supervisor]
 * [Ask Sage]

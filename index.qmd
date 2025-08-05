@@ -205,4 +205,3 @@ Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
 
 [Credits and Acknowledgments](about.html#credits)
 
-<!-- ![](./public/assets/noun-classification-6860055.png) -->
