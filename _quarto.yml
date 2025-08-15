@@ -30,6 +30,6 @@ format:
     reference-location: margin
     toc-location: left
 
-execute:
-  freeze: auto
+# execute:
+  # freeze: auto
 #   debug: true

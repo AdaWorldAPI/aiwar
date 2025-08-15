@@ -1,7 +1,7 @@
 ---
 title: AI War Cloud
 subtitle: AI decision making from battlefield to desktop
-# date: Aug 1 2025
+# date: Aug 9 2025
 keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
 ---
 **AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
