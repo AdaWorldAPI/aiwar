@@ -121,7 +121,7 @@ gg['node_click'] = 'Details: $hover'
 
 gv.three(g, 
         graph_height=800,
-        zoom_factor=0.8,
+        zoom_factor=-1,
         show_details=False,
         show_details_toggle_button=True,
         show_node_label=True, 
@@ -141,15 +141,15 @@ gv.three(g,
         node_hover_tooltip=True,
         edge_hover_tooltip=True,
         # use_collision_force=True,
-        many_body_force_strength=- 400.0,
-        many_body_force_theta=0.9,
+        many_body_force_strength=-1100,
+        many_body_force_theta=0.5,
         node_drag_fix=True,
         show_node_image=True,
-        node_image_size_factor=2,
+        node_image_size_factor=1.75,
         show_node_label_border=False,
         show_edge_label_border=False,
         # node_label_rotation=0,
-        # node_label_font='Arial',
+        node_label_font='IBM Plex Mono',
         use_x_positioning_force = True,
         x_positioning_force_strength = 0.04,
         use_y_positioning_force = True,
@@ -158,6 +158,8 @@ gv.three(g,
         z_positioning_force_strength = 0.11,
         # use_centering_force = False,
 )
+
+
 ```
 
 
