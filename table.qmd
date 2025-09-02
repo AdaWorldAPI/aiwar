@@ -15,7 +15,9 @@ date: Mar 20 2025
 from IPython.display import display, HTML, Markdown
 from tabulate import tabulate
 import pandas as pd
-from itables import show, options as opt
+from itables import show, options as opt, init_notebook_mode
+
+init_notebook_mode()
 
 df = pd.read_csv('data/aiwarcloud-table.csv', sep=',')
 
