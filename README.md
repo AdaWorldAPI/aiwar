@@ -47,9 +47,13 @@ Or make your own modifications:
 * At what level to include public figures and other people when they are the connections across companies and systems? 
 * Figure out why it runs slower in Chrome/Brave than Firefox/Safari
 * Build out features:
+  * Collapsable and expandable node neighborhoods
   * Visualise second-order neighbors (toggle on/off)
   * Visualise matrices versions
   * Further solidify the schema so that it is sound across ML, military, and commercial domains
   * Connect specific references (sets of) with specific database items
   * Build in tools for network graph analysis, more dynamic visualisation at different scales
+  * Temporal visualisations
+  * Quantum both-and neither-nor views
+  * Select for levels/layers of meaning. Degrees of zoom: Top = regions/clusters, Medium = node/individual system, attribute of system, schema, relation, Bottom = piece of evidence in archive. OOO classes, superclasses, instances?
 * Forever work? Researching and adding systems and other connections to the database
