@@ -3,6 +3,9 @@ title: AI War Cloud
 subtitle: AI decision making from battlefield to desktop
 # date: Aug 9 2025
 keywords: artificial intelligence, artistic research, automated decision making, autonomous weapons, critical AI, defense, generative AI, international security, machine learning, military, surveillance, technoimperialism, tech industry, warfare
+format: 
+    html:
+        toc: false
 ---
 **AI War Cloud is an interactive database and tangible interactive installation connecting and explaining the current techno-imperial boomerang that is perpetuated by machine learning.** 
 
@@ -198,12 +201,21 @@ show(data, classes="display wrap compact")
 
 
 
-![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .column-page }
+<!-- ![ML Decision Tasks: A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals.](data/aiwarcloud-tasks.png){#fig-mltasks fig-alt="A chart of categories of AI decision-making tasks, grouped by military objectives and corresponding commercial/civilian goals." .lightbox .column-page } -->
 <!-- .full-width -->
 
-Bibliography: [References](about.html#full-bibliography)
-
-Code: [GitLab](https://gitlab.com/sarahciston/aiwar)
+## [About](about.html) { .no_toc }
 
 [Credits and Acknowledgments](about.html#credits)
 
+[Icon Legend](about.html#icon-legend)
+
+[Bibliography](about.html#full-bibliography)
+
+[GitLab Code](https://gitlab.com/sarahciston/aiwar)
+
+<br>
+
+[Winner of the 2025 STARTS Grand Prize – Artistic Exploration](https://starts-prize.aec.at/en/ai-war-cloud-database/)
+
+[![](public/assets/startsprize25logo.png)](https://starts-prize.aec.at/en/ai-war-cloud-database/)
