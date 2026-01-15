@@ -37,6 +37,7 @@ Or make your own modifications:
 * [SKYLORD]
 * [Maersk]
 * [NVIDIA]
+* [Hailo]
 
 #### Notes to self: Ongoing questions, among others...
 * What filters and analytical tools are useful for folks?

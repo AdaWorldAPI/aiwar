@@ -15,17 +15,17 @@ Work is ongoing with systems added regularly, and source updates are welcome. Co
 
 ## Credits
 
-This work has been shown at or is soon to appear at [Ars Electronica 2025](https://starts-prize.aec.at/en/ai-war-cloud-database/), Linz; Museo Palazzo Poggi, University of Bologna, courtesy of [Sineglossa](https://sineglossa.it/en/news-en/prompting-the-real-the-show-in-bologna/); experimenta Science Center, Heilbronn, Germany; Chaos Communication Congress, Hamburg, Germany. 
+**Acknowledgments**: Thank you to Claire Carroll, Kate Crawford, Ariana Dongus, Samir Ghosh, Vladan Joler, Pedro Oliveira, Miller Puckette, Corbinian Ruckerbauer, Nataša Vukajlovic, Ben Wagner and the [AI Futures Lab](https://www.tudelft.nl/en/ai/ai-futures-lab), Thorsten Wetzling, Cambridge Digital Humanities, and the [Center for Advanced Internet Studies](https://www.cais-research.de/en/home/) for discussions and support that contributed to the work.
+
+**Exhibitions**: This work has been shown or is soon to appear at [Ars Electronica 2025](https://starts-prize.aec.at/en/ai-war-cloud-database/), Linz; Museo Palazzo Poggi, University of Bologna, courtesy of [Sineglossa](https://sineglossa.it/en/news-en/prompting-the-real-the-show-in-bologna/); experimenta Science Center, Heilbronn, Germany; Chaos Communication Congress, Hamburg, Germany. 
 
 **Design, programming, research, writing**: Sarah Ciston.
 
-**Acknowledgments**: Thank you to Claire Carroll, Kate Crawford, Ariana Dongus, Samir Ghosh, Vladan Joler, Pedro Oliveira, Miller Puckette, Corbinian Ruckerbauer, Nataša Vukajlovic, Ben Wagner and the [AI Futures Lab](https://www.tudelft.nl/en/ai/ai-futures-lab), Thorsten Wetzling, Cambridge Digital Humanities, and the [Center for Advanced Internet Studies](https://www.cais-research.de/en/home/) for discussions and support that contributed to the work.
-
 **XR development:** Samir Ghosh. 
 
-**Graph icons** (Noun Project, CC BY): Amethyst Studio, Anggara Putra, bsd studio, Creative Stall, Dan Hetteix, Dewi Novita Sari, Dierys Design, diyah farida, Edy Susanto, Frebers, Gan Khoon Lay, Good Father, H Alberto Gongora, Hye Jee Kim, Iconathon, Joanne Lush, lastspark, Laymik, Lluisa Iborra, LUTFI GANI AL ACHMAD, Mohamed Mb, Nakul Dhaka, Oleksandr Panasovskyi, P Thanga Vignesh, Pentagon88, ProSymbols, Puspa Kusuma, SAADI ALA, Srinivas Agra, Sulistiana, Valentin Cazin, Vectors Market, Wartina Anggraeni.
-
 **Additional image and video credits**: [Airstrike footage, IDF press releases via reddit](https://www.reddit.com/r/CombatFootage/comments/17m01vy/idf_newly_released_gaza_airstrike_compilation/); Iris scan in a supermarket in the Zaatari refugee camp, copyright [Muhammad Hamed/​Reuters](https://www.zeit.de/digital/datenschutz/2017-12/biometrie-fluechtlinge-cpams-iris-erkennung-zwang); news stories in [Kyle Wiggers for TechCrunch](https://techcrunch.com/2024/11/04/meta-says-its-making-its-llama-models-available-for-us-national-security-applications/), [Ryan Grim and Waqas Ahmed for DropSiteNews](https://www.dropsitenews.com/p/microsoft-azure-israel-top-customer-ai-cloud), and [Rebecca Bellan for Tech Crunch](https://techcrunch.com/2023/03/13/microsoft-lays-off-an-ethical-ai-team-as-it-doubles-down-on-openai/); company logos and promotional images from respective companies.
+
+**Graph icons** (Noun Project, licensed CC BY): Amethyst Studio, Anggara Putra, bsd studio, Creative Stall, Dan Hetteix, Dewi Novita Sari, Dierys Design, diyah farida, Edy Susanto, Frebers, Gan Khoon Lay, Good Father, H Alberto Gongora, Hye Jee Kim, Iconathon, Joanne Lush, lastspark, Laymik, Lluisa Iborra, LUTFI GANI AL ACHMAD, Mohamed Mb, Nakul Dhaka, Oleksandr Panasovskyi, P Thanga Vignesh, Pentagon88, ProSymbols, Puspa Kusuma, SAADI ALA, Srinivas Agra, Sulistiana, Valentin Cazin, Vectors Market, Wartina Anggraeni.
 
 ## Icon Legend
 
@@ -57,10 +57,6 @@ This work has been shown at or is soon to appear at [Ars Electronica 2025](https
 | ![text generation, LLM](public/assets/noun-text-generator-6059191.png){ .icon } text generation, LLM|| 
 
 <!-- | ![](public/assets/.png){ .icon } | ![](public/assets/.png){ .icon } |  -->
-
-
-
-
 
 
 ## Full Bibliography

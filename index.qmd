@@ -35,7 +35,7 @@ g = nx.from_pandas_edgelist(Edges,
                             source='source', 
                             target='target', 
                             edge_attr=['label'], 
-                            create_using=nx.Graph(), #DiGraph
+                            create_using=nx.DiGraph(), #DiGraph for directed arrows or Graph for none, or MultiDiGraph for self-reference and multi reference
                             edge_key=False)
 
 # print(g.edges())
@@ -94,7 +94,7 @@ for d in Peep:
 
 ### test nodes
 # print(g.nodes.data())
-# print(g.nodes['Lavender']['nounKey'])
+# print(g.nodes['Lavender']['id'])
 
 # visual settings
 gg = g.graph
@@ -106,7 +106,12 @@ gg['edge_label_size'] = 5
 gg['node_label_size'] = 8
 # gg['node_color'] = 'gray'
 # gg['border_size'] = 0
-gg['node_click'] = 'Details: $hover'
+gg['arrow_size'] = 6
+
+## not working
+# gg['node_click'] = 'anchor' #"<a id='id'</a>"#'Details: $hover'
+# gg['nodes']['node id']['label'] = 'id'
+# gg['nodes']['node id']['metadata'] = 'id'
 
 # centrality = nx.algorithms.degree_centrality(g)
 # nx.set_node_attributes(g, centrality, 'size')
@@ -122,7 +127,7 @@ gv.d3(g,
         graph_height=800,
         zoom_factor=0.8,
         show_details=False,
-        show_details_toggle_button=True,
+        show_details_toggle_button=False,
         show_node_label=True, 
         node_label_data_source='name',
         # node_size_data_source='year',
@@ -147,11 +152,13 @@ gv.d3(g,
         show_node_label_border=False,
         show_edge_label_border=False,
         # node_label_rotation=0
-        node_label_font='Arial',
+        node_label_font='Arial', # 'IBM Plex Mono', 
+        # edge_label_font='IBM Plex Mono',
         use_x_positioning_force = True,
         x_positioning_force_strength = 0.11,
         use_y_positioning_force = True,
         y_positioning_force_strength = 0.11,
+        # attr(node_id = 'id'),
         # use_centering_force = False,
 )
 ```
