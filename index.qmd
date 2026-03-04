@@ -19,6 +19,7 @@ from pandas import Series, DataFrame
 import networkx as nx
 import gravis as gv
 from pprint import pprint
+import matplotlib.pyplot as plt
 
 Sheets = pd.ExcelFile("./data/aiwc.ods")
 
@@ -95,6 +96,28 @@ for d in Peep:
 ### test nodes
 # print(g.nodes.data())
 # print(g.nodes['Lavender']['id'])
+
+# print the adjacency list
+# for line in nx.generate_adjlist(g):
+#     print(line)
+
+# print(nx.generate_adjlist)
+
+
+
+
+
+
+# print(nx.number_connected_components(g, "connected components"))
+
+
+# Adjacency matrix
+# A = nx.adjacency_matrix(g)
+# aa = A.toarray()
+# print(aa[0])
+
+
+
 
 # visual settings
 gg = g.graph
