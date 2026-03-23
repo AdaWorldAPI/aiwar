@@ -1,22 +1,27 @@
-# aiwar — Transcode to Rust
+# aiwar — Transcode to Rust (notebook-render)
 
-Read the .qmd files in this repo. Read grid.dot. Read the data/ files.
-Understand what the Python + gravis + itables code produces.
+Read the Python source in this repo. Understand what gravis, itables,
+and Plotly do. Transcode the rendering layer to a standalone Rust crate.
 
-Transcode to a standalone Rust crate that renders the same outputs
-without Python, without Quarto, without any external runtime.
+The crate must work on its own. No dependency on marimo, graph-notebook,
+kernel-protocol, quarto, lance-graph, ndarray, or rs-graph-llm.
 
-The crate must work on its own. No dependency on marimo,
-graph-notebook, kernel-protocol, q2, lance-graph, ndarray, or rs-graph-llm.
+## What the Python does
+- index.qmd: gravis gv.d3 → force-directed 2D graph HTML (drag, zoom, hover, images)
+- three.qmd: gravis gv.three → Three.js 3D graph HTML (xyz forces, rotation)
+- table.qmd: itables → DataTables.js HTML (search, sort, paginate)
+- iframe_figures/: Plotly → interactive chart HTML
 
-Output: a Rust crate in this repo that renders interactive graphs + tables.
-Someone adds it to their Cargo.toml, they can render graph data as HTML.
+## What the Rust crate produces
+```rust
+pub fn render_graph_d3(data: &GraphData, opts: &GraphOptions) -> String;
+pub fn render_graph_three(data: &GraphData, opts: &Graph3DOptions) -> String;
+pub fn render_table(rows: &[Row], opts: &TableOptions) -> String;
+pub fn render_chart(series: &[Series], opts: &ChartOptions) -> String;
+pub fn auto_render(result: &QueryResult) -> String;
+```
 
-Key references in the repo:
-- index.qmd → what a d3 force-directed graph render looks like
-- three.qmd → what a Three.js 3D graph looks like  
-- table.qmd → what an interactive filterable table looks like
-- grid.dot → what the graph topology looks like in DOT format
-- public/ → what the rendered HTML output looks like (read these!)
+Output: self-contained HTML. Dark cockpit theme (#0a0e17, teal accent).
+JS inlined or CDN (configurable). No runtime Python dependency.
 
 Read first. Transcode. Test.
