@@ -1,0 +1,10 @@
+node_modules
+.git
+_drafts
+_extensions
+*.qmd
+*.txt
+*.dot
+*.png
+data/
+iframe_figures/
